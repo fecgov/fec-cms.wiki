@@ -1,1 +1,8 @@
-One good resource to see how to extend the cms is the micropurchase PR https://github.com/18F/fec-cms/pull/451
+One good resource to see how to extend the cms is the micropurchase PR 
+   https://github.com/18F/fec-cms/pull/451
+
+Here are the data load scripts
+  https://github.com/18F/fec-cms/tree/feature/load-content/fec/data_loader/management/commands
+
+They depend on this scraper
+  https://github.com/pkarman/fec-press-release-scraper
