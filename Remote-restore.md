@@ -1,18 +1,35 @@
-##Locally restore wagtail postgres database
+#Restore wagtail postgres database in dev, staging and production.
 
-Get a copy of the dump file and place within fec-cms project root.
+download [cg-migrate-db](https://github.com/18F/cg-migrate-db)
 
-cd to project root folder
+target env you want to export
 
-cd [fec-cms-project-root-dir]
 
-Drop current cfdm database
+```
+# Make sure you have the variables you need
+cf clean-export-config
 
-dropdb cfdm_cms_test
+# this will load an app
+cf export-data
+# select what you want
 
-Create new database
+# downloads the data
+cf download-backup data
 
-createdb cfdm_cms_test
+#rename file to something meaningful
+```
+upload data
+```
+# target the space you wan to upload to
+
+# check apps
+cf apps
+
+cf import-data
+# select service to restore ie. staging cms
+
+
+```
 
 Restore from dump file
 
