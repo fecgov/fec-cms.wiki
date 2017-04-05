@@ -1,7 +1,7 @@
 #Restore wagtail postgres database in dev, staging and production.
 
-download [cg-migrate-db](https://github.com/18F/cg-migrate-db)
-download [cf-service-connect](https://github.com/18F/cf-service-connect)
+* download [cg-migrate-db](https://github.com/18F/cg-migrate-db)
+* download [cf-service-connect](https://github.com/18F/cf-service-connect)
 
 target env you want to export
 
