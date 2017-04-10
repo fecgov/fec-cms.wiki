@@ -1,12 +1,14 @@
-#Restore wagtail postgres database in dev, staging and production.
+# Restore wagtail postgres database in dev, staging and production.
 
 * download [cg-migrate-db](https://github.com/18F/cg-migrate-db)
 * download [cf-service-connect](https://github.com/18F/cf-service-connect)
 
-target env you want to export
-
+First, target the CF environment you want to export and grab the data:
 
 ```
+# Target the environment you're exporting from
+cf target [-o <org name>] -s <space name>
+
 # Make sure you have the variables you need
 cf clean-export-config
 
@@ -52,23 +54,3 @@ pg_restore --dbname postgres://<username>:<password>@<host>:<port>/<name> --no-a
 # In the original window, restage the app
 cf restage <app name>
 ```
-
-Restore from dump file
-
-pg_restore --dbname cfdm_cms_test --no-acl --no-owner <dump_file_name>
-
-Go to fec directory (that's where the manage.py file is stored)
-
-cd fec/
-
-Run migrate for new database
-
-./manage.py migrate
-
-Create user
-
-./manage.py createsuperuser
-
-Start-up wagtail app
-
-./manage.py runserver
