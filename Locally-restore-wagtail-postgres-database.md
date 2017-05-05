@@ -1,4 +1,4 @@
-##Locally restore wagtail postgres database
+## Locally restore wagtail postgres database
 
 Get a copy of the dump file and place within fec-cms project root.
 
