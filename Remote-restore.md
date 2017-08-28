@@ -5,9 +5,17 @@ This process requires two Cloud Foundry plugins that folks on the cloud.gov team
 * [cg-migrate-db](https://github.com/18F/cg-migrate-db)
 * [cf-service-connect](https://github.com/18F/cf-service-connect)
 
+If you need to update one or both of the plugins, you need to uninstall the plugin first before you can install the new one.  To uninstall a plugin, run this command:
+
+```bash
+cf uninstall-plugin <plugin name>
+```
+
+Then follow the installation instructions found in the plugin's documentation.
+
 ## Step 1:  Exporting data
 
-```
+```bash
 # Target the environment you're exporting from
 cf target [-o <org name>] -s <space name>
 
@@ -27,7 +35,7 @@ mv download_file <something meaningful>
 
 ## Step 2:  Importing data
 
-```
+```bash
 # target the space you wan to upload to
 
 # check apps
