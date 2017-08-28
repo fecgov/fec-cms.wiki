@@ -1,9 +1,11 @@
 # Restore wagtail postgres database in dev, staging and production.
 
-* download [cg-migrate-db](https://github.com/18F/cg-migrate-db)
-* download [cf-service-connect](https://github.com/18F/cf-service-connect)
+This process requires two Cloud Foundry plugins that folks on the cloud.gov team have developed for Cloud Foundry.  Please make sure you have the latest versions of these installed before starting:
 
-First, target the CF environment you want to export and grab the data:
+* [cg-migrate-db](https://github.com/18F/cg-migrate-db)
+* [cf-service-connect](https://github.com/18F/cf-service-connect)
+
+## Step 1:  Exporting data
 
 ```
 # Target the environment you're exporting from
@@ -23,7 +25,7 @@ cf download-backup-data
 mv download_file <something meaningful>
 ```
 
-Import the data
+## Step 2:  Importing data
 
 ```
 # target the space you wan to upload to
