@@ -1,5 +1,3 @@
-# Restore wagtail postgres database in dev, staging and production.
-
 This process requires two Cloud Foundry plugins that folks on the cloud.gov team have developed for Cloud Foundry.  Please make sure you have the latest versions of these installed before starting:
 
 * [cg-migrate-db](https://github.com/18F/cg-migrate-db)
