@@ -46,7 +46,8 @@ cf us <app name> <service name>
 cf ds <service name>
 
 # recreate the database service
-cf cs aws-rds shared-psql <service name>
+# this assumes the production environment
+cf cs aws-rds medium-psql-redundant <service name>
 
 # rebind the service to the app
 cf bs <app name> <service name>
