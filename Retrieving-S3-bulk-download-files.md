@@ -2,6 +2,9 @@
  
 The Commission's FTP server has moved to a new location, https://www.fec.gov/files/bulk-downloads/index.html. This is using a S3 bucket to store the bulk data files for the public to access. 
 
+### Downloading individual files from the browser
+**Currently large bulk data files that are large and take longer than 30 seconds to download are failing due to proxy timeouts. A work around to download large bulk data files is to hit the S3 bucket directly to download the file, example: https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74/bulk-downloads/2016/indiv16.zip.** This has been noted in this bug [issue](https://github.com/18F/fec-cms/issues/1712) where we will try to address this problem. 
+
 # Tool for downloading bulk data
 
 To download the files using command line you, there is a tool called AWS CLI that you should be able to install on your machine. Documentation about how to install it here: http://docs.aws.amazon.com/cli/latest/userguide/installing.html. This tool allows you to run copy commands from our s3 bucket to your local machine. 
