@@ -2,7 +2,7 @@
  
 The Commission's FTP server has moved to a new location, https://www.fec.gov/files/bulk-downloads/index.html. This is using a S3 bucket to store the bulk data files for the public to access. 
 
-### Downloading individual files from the browser
+### Downloading large files from the browser
 **Currently large bulk data files that are large and take longer than 30 seconds to download are failing due to proxy timeouts. A work around to download large bulk data files is to hit the S3 bucket directly to download the file, example: https://cg-519a459a-0ea3-42c2-b7bc-fa1143481f74/bulk-downloads/2016/indiv16.zip.** This has been noted in this bug [issue](https://github.com/18F/fec-cms/issues/1712) where we will try to address this problem. 
 
 # Tool for downloading bulk data
