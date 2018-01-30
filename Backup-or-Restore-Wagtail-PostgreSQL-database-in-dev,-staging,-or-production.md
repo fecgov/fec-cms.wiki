@@ -12,6 +12,12 @@ Then follow the installation instructions found in the plugin's documentation.
 # Target the environment you're exporting from
 cf target [-o <org name>] -s <space name>
 
+# Check to see if a SERVICE_CONNECT service key already exists
+cf service-keys <service name>
+
+# If a key exists, remove it first before starting
+cf delete-service-key <service name> SERVICE_CONNECT
+
 # In a separate shell window, connect to the service to setup a direct SSH tunnel and leave it running
 # note the credentials and connection info given in the output
 cf connect-to-service -no-client <app name> <service name>
@@ -33,6 +39,12 @@ Once these steps are complete, you may also want to upload a copy of the backup 
 ```bash
 # Target the environment you're restoring into
 cf target [-o <org name>] -s <space name>
+
+# Check to see if a SERVICE_CONNECT service key already exists
+cf service-keys <service name>
+
+# If a key exists, remove it first before starting
+cf delete-service-key <service name> SERVICE_CONNECT
 
 # Check the current running applications
 cf apps
