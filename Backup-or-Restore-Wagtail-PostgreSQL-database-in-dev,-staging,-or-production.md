@@ -1,4 +1,4 @@
-This process requires the [cf-service-connect](https://github.com/18F/cf-service-connect) plugin that folks on the cloud.gov team have developed for Cloud Foundry.  Please make sure you have the latest version installed before starting  If you need to update the plugin, you need to uninstall it first before you can install the new version.  To uninstall a plugin, run this command:
+This process requires the [cf-service-connect](https://github.com/18F/cf-service-connect) plugin that folks on the cloud.gov team have developed for Cloud Foundry.  Please make sure you have the latest version installed before starting.  If you need to update the plugin, you need to uninstall it first before you can install the new version.  To uninstall a plugin, run this command:
 
 ```bash
 cf uninstall-plugin <plugin name>
