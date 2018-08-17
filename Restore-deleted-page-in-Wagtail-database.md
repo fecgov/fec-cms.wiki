@@ -38,18 +38,20 @@ Generally each page template is tied to the following tables:
 1. wagtailcore_page
 2. Corresponding page model table (see list above)
 3. wagtailredirects_redirect (not always referenced)
-4. wagtailcore_pagerevision (An insert of these records are not 
+4. wagtailcore_pagerevision (An insert of these records are not performed since there is too much data to need to manipulate to insert cleanly into this table)
 
 ## How to restore deleted record into database
 
 1. Restore a recent copy of the production database dump onto your local machine.
 2. Try to find the page ID that was deleted on your local. This page ID can be found in the url, for example: `/admin/pages/119/edit/`
 
-3. Find that corresponding ID in your database and do a copy of the entire row. Paste that into an editor. If using PG Admin, it can copy an entire row into a comma separated format, which is useful when needing to add to the `VALUES()` portion of the insert statement.
+3. Find that corresponding ID in all database tables referencing that ID. Do a copy of the entire row. Paste that into an editor. If using PG Admin, it can copy an entire row into a comma separated format, which is useful when needing to add to the `VALUES()` portion of the insert statement.
 
 4. Make sure to escape apostrophes `'`, by adding another apostrophe in front. Example: `That''s how to escape`. The SQL needs to be escaped in order to do a clean insert.
 
-5. Generate database insert statements. The tables that need inserts include the `wagtailcore_page` table and the corresponding page model table. Insert statements for those 2 tables would look something like this:
+5. Generate database insert statements. The tables that need inserts include the `wagtailcore_page` table and the corresponding page model table. Within the `VALUES()` insert the copied row from step 3. 
+
+Insert statements for these 2 tables would look something like this:
 
 Every page ID is stored within Wagtailcore page
 ```
@@ -72,7 +74,7 @@ INSERT INTO public.wagtailredirects_redirect(
 	VALUES (?, ?, ?, ?, ?, ?);
 ``` 
 
-7. Once all the insert statements are created, open up your terminal to run `psql`.
+7. Once all the insert statements are created, open up your terminal to run `psql` to connect to your local DB.
 
 ```
 psql -d cfdm_cms_test
