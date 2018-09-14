@@ -3,9 +3,14 @@ After upgrading from Wagtail 1.x to 2.x, we started to have issues with the new 
 Separate documentation about how to shell into a cloud.gov app can be found here: https://cloud.gov/docs/apps/using-ssh/
 
 ```
-# Shell into the cms app
+# Target the space
 
-cf ssh cms
+cf target -s [environment]
+
+
+# Shell into the app
+
+cf ssh [app]
 
 
 # Configure ssh session environment to run python
