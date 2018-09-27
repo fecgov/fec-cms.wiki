@@ -42,5 +42,3 @@ gource --auto-skip-seconds 1 --seconds-per-day .08 --file-idle-time 0 --highligh
 * `--font-colour FFFF00` Makes the title and time a yellow color
 * `--logo ../seal.svg` Displays logo based on file location
 * `--title "fec-cms"` Sets title to fec-cms
-
-Test
