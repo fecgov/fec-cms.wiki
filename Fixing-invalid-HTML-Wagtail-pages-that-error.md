@@ -18,6 +18,9 @@ cf ssh [app]
 export DEPS_DIR=/home/vcap/deps
 for f in /home/vcap/profile.d/*.sh; do source "$f"; done
 
+# Go to the app directory
+
+cd app
 
 # Use Django python API to access models
 
