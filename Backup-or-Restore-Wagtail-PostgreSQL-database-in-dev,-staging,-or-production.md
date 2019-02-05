@@ -13,17 +13,18 @@ Then follow the installation instructions found in the plugin's documentation.
 cf target [-o <org name>] -s <space name>
 
 # Check to see if a SERVICE_CONNECT service key already exists
-cf service-keys <service name>
+cf service-keys <service name> (find the services with `cf services` - look for the aws-rds service bound to the cms) 
 
 # If a key exists, remove it first before starting
 cf delete-service-key <service name> SERVICE_CONNECT
 
 # In a separate shell window, connect to the service to setup a direct SSH tunnel and leave it running
 # note the credentials and connection info given in the output
-cf connect-to-service -no-client <app name> <service name>
+cf connect-to-service -no-client cms <service name>
 
-# Back in the original window, dump the database
-pg_dump -F c --no-acl --no-owner -f <file name> postgres://<username>:<password>@<host>:<port>/<name>
+# Back in the original window, dump the database outside of the fec-cms directory
+# using the credentials provided in the SSH tab
+pg_dump -F c --no-acl --no-owner -f fec_cms_gov_cloud_prod_<date>.dump postgres://<username>:<password>@<host>:<port>/<name>
 
 # In the window with the SSH Tunnel, close the SSH tunnel
 Ctrl+C
@@ -38,10 +39,10 @@ Once these steps are complete, you may also want to upload a copy of the backup 
 
 ```bash
 # Target the environment you're restoring into
-cf target [-o <org name>] -s <space name>
+cf target [-o <org name>] -s <space name> 
 
 # Check to see if a SERVICE_CONNECT service key already exists
-cf service-keys <service name>
+cf service-keys <service name> (find the services with `cf services` - look for the aws-rds shared-psql service)
 
 # If a key exists, remove it first before starting
 cf delete-service-key <service name> SERVICE_CONNECT
@@ -50,7 +51,7 @@ cf delete-service-key <service name> SERVICE_CONNECT
 cf apps
 
 # Unbind the database service connected to the app you're working with
-cf us <app name> <service name>
+cf us cms <service name>
 
 # Delete the database service
 cf ds <service name>
@@ -61,13 +62,13 @@ cf ds <service name>
 cf cs aws-rds <service plan> <service name>
 
 # rebind the service to the app
-cf bs <app name> <service name>
+cf bs cms <service name>
 
 # In a separate shell window, connect to the service to setup a direct SSH tunnel and leave it running
 # note the credentials and connection info given in the output
-cf connect-to-service -no-client <app name> <service>
+cf connect-to-service -no-client cms <service>
 
-# back in the original window, restore the database
+# back in the original window, restore the database. It's common to see "Error while INITIALIZING" errors - don't be alarmed
 pg_restore --dbname postgres://<username>:<password>@<host>:<port>/<name> --no-acl --no-owner <file name>
 
 # In the window with the SSH Tunnel, close the SSH tunnel
@@ -76,6 +77,6 @@ Ctrl+C
 # Back in the original window, remove the SERVICE_CONNECT service key to keep things clean
 cf delete-service-key <service name> SERVICE_CONNECT
 
-# Restage the app associated with the service
-cf restage <app name>
+# Restage the app associated with the service, or use Circle to rebuild for zero-downtime
+cf restage cms
 ```
