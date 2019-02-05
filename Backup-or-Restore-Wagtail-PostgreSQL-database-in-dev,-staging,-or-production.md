@@ -77,6 +77,6 @@ Ctrl+C
 # Back in the original window, remove the SERVICE_CONNECT service key to keep things clean
 cf delete-service-key <service name> SERVICE_CONNECT
 
-# Restage the app associated with the service, or use Circle to rebuild for zero-downtime
+# Restage the app associated with the service - don't worry about downtime because the application will throw errors until the database is rebound to the app anyway.
 cf restage cms
 ```
