@@ -12,8 +12,9 @@ Then follow the installation instructions found in the plugin's documentation.
 # Target the environment you're exporting from
 cf target [-o <org name>] -s <space name>
 
-# Check to see if a SERVICE_CONNECT service key already exists
-cf service-keys <service name> (find the services with `cf services` - look for the aws-rds service bound to the cms) 
+# Check to see if a SERVICE_CONNECT service key already exists.
+# (find the services with `cf services` - look for the aws-rds service bound to the cms) 
+cf service-keys <service name> 
 
 # If a key exists, remove it first before starting
 cf delete-service-key <service name> SERVICE_CONNECT
@@ -42,7 +43,8 @@ Once these steps are complete, you may also want to upload a copy of the backup 
 cf target [-o <org name>] -s <space name> 
 
 # Check to see if a SERVICE_CONNECT service key already exists
-cf service-keys <service name> (find the services with `cf services` - look for the aws-rds shared-psql service)
+# (find the services with `cf services` - look for the aws-rds shared-psql service)
+cf service-keys <service name> 
 
 # If a key exists, remove it first before starting
 cf delete-service-key <service name> SERVICE_CONNECT
@@ -68,7 +70,8 @@ cf bs cms <service name>
 # note the credentials and connection info given in the output
 cf connect-to-service -no-client cms <service>
 
-# back in the original window, restore the database. It's common to see "Error while INITIALIZING" errors - don't be alarmed
+# back in the original window, restore the database. 
+# It's common to see "Error while INITIALIZING" errors - don't be alarmed
 pg_restore --dbname postgres://<username>:<password>@<host>:<port>/<name> --no-acl --no-owner <file name>
 
 # In the window with the SSH Tunnel, close the SSH tunnel
@@ -77,6 +80,8 @@ Ctrl+C
 # Back in the original window, remove the SERVICE_CONNECT service key to keep things clean
 cf delete-service-key <service name> SERVICE_CONNECT
 
-# Restage the app associated with the service - don't worry about downtime because the application will throw errors until the database is rebound to the app anyway.
+# Restage the app associated with the service
+# Don't worry about downtime because the application will throw errors 
+# until the database is rebound to the app anyway.
 cf restage cms
 ```
