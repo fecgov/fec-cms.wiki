@@ -34,7 +34,7 @@ from home.models import [ModelClassName]
 
 # Get the page object by ID
 
-page = ReportingExamplePage.objects.get(id=[ID#])
+page = [ModelClassName].objects.get(id=[ID#])
 
 
 # Access the page's stream_data field
