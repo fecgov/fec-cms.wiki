@@ -1,0 +1,24 @@
+To test a development branch on iPhone, Windows/Internet Explorer, Android or any other browser/device combination unavailable on your MAC, you can either: **1) Point your device/browser to your development server** or **2) Deploy branch to feature space** and test there. 
+
+### 1) Point your device/browser to your development server:
+- Checkout the branch you want to test. 
+- Temporarily add `ALLOWED_HOSTS = ['*']` to `fec/fec/settings/dev.py`
+- Switch to a WIFI network
+- Get the IP address of your dev server by:
+ `System Preferences > Network > Choose the WIFI network on the left > Click Advanced in the lower right > Choose TCP/IP tab > the IPV4 address will be your dev servers IP`
+- `./manage.py runserver 0.0.0.0:8000`
+- Make sure the device on which you want to test is using the same WIFI network.
+- Visit the IP address at port :8000 on the device/browser.
+
+Remove `ALLOWED_HOSTS` from `dev.py` before pushing any changes
+
+
+### 2) Deploy to feature
+Another alternative is to push this a test version of this branch to the featire space and visit it on the device/browser you want to test.
+- First it is a good idea to send a message in slack to @here, to find out if anyone else has something already deployed to the feature space that they are currently using for testing.
+- Create a copy of the branch you want to test.
+- Uncomment line #79 of /tasks.py and edit the branch name in that line to your testing branch.
+- `git push -u origin [your testing branch name]`
+- Visit https://fec-feature-cms.app.cloud.gov/ on the device/browser combination you want to test.
+<hr>
+**Note:** Internet Explorer 11 may behave differently depending on the devices Windows build-pack and other configurations, so it is important to test several different devices. For example the configuration of FEC-issued MS Surface tablets has shown to have IE11 issues that other Windows 7/10 environments might not. 
