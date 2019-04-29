@@ -15,7 +15,7 @@ Remove `ALLOWED_HOSTS` from `dev.py` before pushing any changes
 
 ### 2) Deploy to feature
 Another alternative is to push a test version of this branch to the featire space and visit it on the device/browser you want to test.
-- First it is a good idea to send a message in slack to @here, to find out if anyone else has something already deployed to the feature space that they are currently using for testing.
+- BEFORE PUSHING TO FEATURE SPACE, send a message in slack to @here, to make sure someone else does not have something already deployed to the feature space that they are currently using for testing.
 - Create a copy of the branch you want to test.
 - Uncomment line #79 of /tasks.py and edit the branch name in that line to your testing branch.
 - `git push -u origin [your testing branch name]`
