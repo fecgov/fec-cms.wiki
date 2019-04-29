@@ -19,6 +19,7 @@ Another alternative is to push a test version of this branch to the featire spac
 - Create a copy of the branch you want to test.
 - Uncomment line #79 of /tasks.py and edit the branch name in that line to your testing branch.
 - `git push -u origin [your testing branch name]`
+- Wait for Circle CI to complete the build successfully 
 - Visit https://fec-feature-cms.app.cloud.gov/ on the device/browser combination you want to test.
 <hr>
 **Note:** Internet Explorer 11 may behave differently depending on the devices Windows build-pack and other configurations, so it is important to test several different devices. For example the configuration of FEC-issued MS Surface tablets has shown to have IE11 issues that other Windows 7/10 environments might not. 
