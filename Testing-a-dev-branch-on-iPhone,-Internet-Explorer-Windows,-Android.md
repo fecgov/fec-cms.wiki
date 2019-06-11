@@ -4,12 +4,16 @@ To test a development branch on iPhone, Windows/Internet Explorer, Android or an
 - Checkout the branch you want to test.
 - _Temporarily_ add `ALLOWED_HOSTS = ['*']` to `fec/fec/settings/dev.py`
 - Switch to a Wi-Fi network (that isn't the internal network).
-- Get the IP address of your dev server by `System Preferences` > `Network` > Choose the Wi-Fi network on the left > Click `Advanced…` in the lower right > Choose `TCP/IP` tab. The `IPv4 Address` is your dev server's IP.
 - `./manage.py runserver 0.0.0.0:8000`
-- Make sure your test and development devices are on the same network.
+- Get the IP address of your dev server with the following steps:
+   - Go to  `System Preferences` > `Network` 
+   - Choose the Wi-Fi network on the left
+   - Click `Advanced…` in the lower right
+   - Choose `TCP/IP` tab. **The `IPv4 Address` is your dev server's IP.**
+- Make sure your test and development devices are on the same WIFI network.
 - Visit the IP address at port :8000 on the device/browser.
 
-Remove `ALLOWED_HOSTS` from `dev.py` before pushing any changes.
+Note: Remove `ALLOWED_HOSTS` from `dev.py` before committing/pushing any changes.
 
 
 ### 2) Deploy to feature
