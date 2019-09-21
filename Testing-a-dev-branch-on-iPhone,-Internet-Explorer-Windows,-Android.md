@@ -20,7 +20,7 @@ Note: Remove `ALLOWED_HOSTS` from `dev.py` before committing/pushing any changes
 Another alternative is to push a test version of this branch to the feature space and visit it on the device/browser you want to test.
 - BEFORE PUSHING TO FEATURE SPACE, send a message in Slack to @here, to make sure someone else does not have something already deployed to the feature space that they are currently using for testing.
 - Create a test copy of the branch you want to test.
-- Uncomment line #79 of /tasks.py and edit the branch name in that line to your testing branch.
+- Uncomment line #79 of /tasks.py and edit the branch name in that line to your testing branch and save the file.
 - commit your change to tasks.py
 - `git push -u origin [your testing branch name]`
 - Wait for CircleCI to complete the build successfully .
