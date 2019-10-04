@@ -19,10 +19,16 @@ Note: Remove `ALLOWED_HOSTS` from `dev.py` before committing/pushing any changes
 ### 2) Deploy to feature
 Another alternative is to push a test version of this branch to the feature space and visit it on the device/browser you want to test.
 - BEFORE PUSHING TO FEATURE SPACE, send a message in Slack to @here, to make sure someone else does not have something already deployed to the feature space that they are currently using for testing.
-- Create a test copy of the branch you want to test.
-- Uncomment line #79 of /tasks.py and edit the branch name in that line to your testing branch and save the file.
-- commit your change to tasks.py
-- `git push -u origin [your testing branch name]`
+- Create a test copy of the branch you want to test
+- Open `/tasks.py` and find the line below. 
+```
+#('feature', lambda _, branch: branch == 'feature/3016-pre-election-reporting-dates-tables-template'),
+``` 
+- Un-comment this line and put your test branch name in single quotes after `branch ==` :
+- commit your change of tasks.py 
+- `git push -u origin [your test branch name]`
+
+  - (You could alternatively edit tasks.py directly on your PR branch an push that to feature, just be sure to revert tasks.py after deploying to feature, so it does not get tracked as a changed file in your PR.)
 - Wait for CircleCI to complete the build successfully .
 - Visit https://fec-feature-cms.app.cloud.gov/ on the device/browser combination you want to test.
 <hr>
