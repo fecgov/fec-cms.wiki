@@ -10,7 +10,7 @@ To test a development branch on iPhone, Windows/Internet Explorer, Android or an
    - Choose the Wi-Fi network on the left
    - Click `Advanced…` in the lower right
    - Choose `TCP/IP` tab. **The `IPv4 Address` is your dev server's IP.**
-- Make sure your test and development devices are on the same WIFI network.
+- Make sure your test and development device(Mac) are on the same WIFI network.
 - Visit the IP address at port :8000 on the device/browser.
 
 Note: Remove `ALLOWED_HOSTS` from `dev.py` before committing/pushing any changes.
