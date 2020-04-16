@@ -72,7 +72,8 @@ cf connect-to-service -no-client cms <service>
 
 # back in the original window, restore the database. 
 # It's common to see "Error while INITIALIZING" errors - don't be alarmed
-pg_restore --dbname postgres://<username>:<password>@<host>:<port>/<name> --no-acl --no-owner <file name>
+# We now use PostgresSQL 11 for restore. This needs to be downloaded
+/Library/PostgreSQL/11/bin/pg_restore --dbname postgres://<username>:<password>@<host>:<port>/<name> --no-acl --no-owner <file name>
 
 # In the window with the SSH Tunnel, close the SSH tunnel
 Ctrl+C
