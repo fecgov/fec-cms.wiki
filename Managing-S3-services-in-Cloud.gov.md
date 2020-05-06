@@ -79,8 +79,10 @@ aws s3 website s3://${BUCKET_NAME}/ --region us-gov-west-1 --index-document inde
 #You must delete the contents of the bucket first. If you do not, the delete of the service will fail.
 
 #Delete the service key
+
 `cf delete-service-key [SERVICE_NAME] [SERVICE_NAME_KEY]`
 
 #Delete the service
+
 `cf delete-service [SERVICE_NAME]`
 
