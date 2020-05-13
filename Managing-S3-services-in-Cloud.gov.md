@@ -68,7 +68,8 @@ export AWS_DEFAULT_REGION=
 
 #Set up the S3 as a public website. 
 #Accessible via: http://[$BUCKET_NAME].s3-website-us-gov-west-1.amazonaws.com/[page_name].html
-aws s3 website s3://${BUCKET_NAME}/ --region us-gov-west-1 --index-document index.html --error-document error.html
+
+`aws s3 website s3://${BUCKET_NAME}/ --region us-gov-west-1 --index-document index.html --error-document error.html`
 
 ## Access the website
 
