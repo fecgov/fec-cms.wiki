@@ -19,4 +19,4 @@ $ source ~/.bash_profile
 $ brew services start postgresql@<version>
 ```
 
-At the time of this documentation, `openFEC` and `fec-cms` are on different versions of PostgreSQL. There are some applications that manage multiple versions, e.g., [Postgres.app](https://postgresapp.com/), but this tool and others have not yet been explored.
+As of 2020-07-24, `openFEC` and `fec-cms` are on different versions of PostgreSQL. There are some applications that manage multiple versions, e.g., [Postgres.app](https://postgresapp.com/), but this tool and others have not yet been explored.
