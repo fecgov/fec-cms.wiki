@@ -2,13 +2,15 @@
 
 In your terminal:
 ```bash
-$ brew install postgresql@<version>
+$ brew services stop postgresql@<old version>
+$ brew install postgresql@<new version>
 ```
 
 In your `.bash_profile`, update your path. If you want to maintain multiple versions of PostgreSQL, you could comment out the "old" PostgreSQL path update and add the following:
 
 ```bash
-PATH="/usr/local/opt/postgresql@<version>/bin:$PATH"
+#PATH="/usr/local/opt/postgresql@<old version>/bin:$PATH"
+PATH="/usr/local/opt/postgresql@<new version>/bin:$PATH"
 ```
 
 In your terminal:
