@@ -25,7 +25,7 @@ cf connect-to-service -no-client cms <service name>
 
 # Back in the original window, dump the database outside of the fec-cms directory
 # using the credentials provided in the SSH tab
-pg_dump -F c --no-acl --no-owner -f fec_cms_gov_cloud_prod_<date>.dump postgres://<username>:<password>@<host>:<port>/<name>
+/Library/PostgreSQL/11/bin/pg_dump -F c --no-acl --no-owner -f fec_cms_gov_cloud_prod_<date>.dump postgres://<username>:<password>@<host>:<port>/<name>
 
 # In the window with the SSH Tunnel, close the SSH tunnel
 Ctrl+C
