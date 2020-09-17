@@ -16,7 +16,7 @@ Create new database
 
 Restore from dump file
 
-`pg_restore --dbname cfdm_cms_test --no-acl --no-owner <dump_file_name>`
+`/Library/PostgreSQL/11/bin/pg_restore --dbname cfdm_cms_test --no-acl --no-owner <dump_file_name>`
 
 Go to fec directory (that's where the manage.py file is stored)
 
