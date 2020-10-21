@@ -11,10 +11,10 @@ What these steps all look like for every space amounts to the following (replace
 
 ```sh
 # Create the identity provider service
-cf create-service cloud-gov-identity-provider oauth-client <service_name_here> -c '{"redirect_uri": ["https://<app_name_here>.app.cloud.gov/auth/callback"]}'
+cf create-service cloud-gov-identity-provider oauth-client <service_name_here> -c '{"redirect_uri": ["<registered callback uri>"]}'
 
 # Create the service key associated with the identity provider
-cf create-service-key <service_name_here> <service_key_name_here> -c '{"redirect_uri": ["https://<app_name_here>.app.cloud.gov/auth/callback"]}'
+cf create-service-key <service_name_here> <service_key_name_here> -c '{"redirect_uri": ["<registered callback uri>"]}'
 
 # Retrieve the credentials from the service key
 cf service-key <service_name_here> <service_key_name_here>
