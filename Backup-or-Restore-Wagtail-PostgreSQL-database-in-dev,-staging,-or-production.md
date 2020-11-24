@@ -6,6 +6,12 @@ cf uninstall-plugin <plugin name>
 
 Then follow the installation instructions found in the plugin's documentation.
 
+For example,for version 1.1.0 of the plugin on a MacOS system:
+```bash
+cf install-plugin https://github.com/18F/cf-service-connect/releases/download/1.1.0/cf-service-connect-darwin-amd64
+```
+
+
 ## Step 1:  Exporting data
 
 ```bash
