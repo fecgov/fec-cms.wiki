@@ -33,3 +33,15 @@ Create user
 Start-up wagtail app
 
 `./manage.py runserver`
+
+
+## Fix Wagtail preview functionality on your local environment
+
+After restoring your Wagtail database on your local development environment, you may notice that your Wagtail page preview functionality is broken. You'll need to update your local Wagtail settings to fix it.
+
+1. Go into your local Wagtail admin
+2. In the left hand navigation, go to "Settings" --> "Sites"
+3. Click on the "fec.gov" site to edit
+4. Update hostname to either "localhost" or "127.0.0.1"
+5. Update the port to "8000"
+6. Save and test any page to preview, it should now work.
