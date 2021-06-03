@@ -1,6 +1,7 @@
 To test a development branch on iPhone, Windows/Internet Explorer, Android or any other browser/device combination unavailable on your Mac, you can either: **1) Point your device/browser to your development server** or **2) Deploy branch to feature space** and test there.
 
 ### 1) Point your device/browser to your development server:
+- Disconnect from FEC VPN if you are connected
 - Checkout the branch you want to test.
 - _Temporarily_ add `ALLOWED_HOSTS = ['*']` to `fec/fec/settings/dev.py`
 - Switch to a Wi-Fi network (that isn't the internal network).
