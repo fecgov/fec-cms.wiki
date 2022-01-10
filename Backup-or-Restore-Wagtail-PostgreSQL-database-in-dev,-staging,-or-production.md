@@ -44,6 +44,10 @@ psql postgres://$creds@localhost:5432/$dbname
 
 # Locally make the back up file for the Wagtail database
 pg_dump -F c --no-acl --no-owner -f fec_cms_gov_cloud_prod_[YYYYMMDD].dump postgresql://${creds}@localhost:5432/${dbname}
+
+# If you stopped postgres locally in order to establish the SSH tunnel, you can restart it locally
+brew services list
+brew services start postgresql@[#]
 ```
 
 Once these steps are complete, you may also want to upload a copy of the backup to the [Drive folder :lock:](https://drive.google.com/drive/folders/0B6ktRyka2SlDaC1hb1k3aHA5Zms?resourcekey=0--0JL35IFTHJC8hMC0T-08Q).
@@ -101,4 +105,8 @@ Ctrl+C
 # Don't worry about downtime because the application will throw errors 
 # until the database is rebound to the app anyway.
 cf restage cms
+
+# If you stopped postgres locally in order to establish the SSH tunnel, you can restart it locally
+brew services list
+brew services start postgresql@[#]
 ```
