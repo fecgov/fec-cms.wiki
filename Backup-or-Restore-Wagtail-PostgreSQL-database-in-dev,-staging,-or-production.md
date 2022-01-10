@@ -1,4 +1,4 @@
-You can connect to the RDS instance by using CF commands.
+You can connect to the RDS instance by using CF commands. Note that you may need to install the `jq` package in order to process the json in your command line. The following commands include using that package. You can install it using brew like this: `brew install jq`
 
 
 
