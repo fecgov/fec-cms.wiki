@@ -50,7 +50,7 @@ brew services list
 brew services start postgresql@[#]
 ```
 
-Once these steps are complete, you may also want to upload a copy of the backup to the [Drive folder :lock:](https://drive.google.com/drive/folders/0B6ktRyka2SlDaC1hb1k3aHA5Zms?resourcekey=0--0JL35IFTHJC8hMC0T-08Q).
+Once these steps are complete, you need to upload a copy of the backup to the [Drive folder :lock:](https://drive.google.com/drive/folders/0B6ktRyka2SlDaC1hb1k3aHA5Zms?resourcekey=0--0JL35IFTHJC8hMC0T-08Q).
 
 ## Step 2:  Importing data
 
