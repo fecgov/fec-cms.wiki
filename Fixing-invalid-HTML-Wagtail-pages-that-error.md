@@ -37,14 +37,14 @@ from home.models import [ModelClassName]
 page = [ModelClassName].objects.get(id=[ID#])
 
 
-# Access the page's stream_data field
+# Access the page's raw_data field
 
-page.body.stream_data
+page.body.raw_data
 
 
-# Replace the stream_data field with corrected HTML
+# Replace the raw_data field with corrected HTML
 
-page.body.stream_data = [{'type': 'paragraph', 'value': ''}]
+page.body.raw_data = []
 
 
 # Save the page
