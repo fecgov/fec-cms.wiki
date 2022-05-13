@@ -37,17 +37,56 @@ from home.models import [ModelClassName]
 page = [ModelClassName].objects.get(id=[ID#])
 
 
-# Access the page's raw_data field
+# Access the page's body raw_data
 
 page.body.raw_data
+(raw_data is read-only, so it can't be used to write data to the a field)
 
 
-# Replace the raw_data field with corrected HTML
+# Clear the field so the page can be opened in Wagtail editor and recreated manually (or see below on how to replace the field's data with corrected JSON/HTML)
 
-page.body.raw_data = []
-
+page.body = []
 
 # Save the page
 
 page.save()
+
+# Exit python shell
+
+Control-D 
+
+----------------
+
+# Or replace the field's data with corrected JSON/HTML in PSQL CLI:
+(Note: "raw_data" exported above must have single quotes either escaped or converted to double-quotes. See format in example update stmt below.)
+
+# Access PSQL
+
+./manage.py dbshell
+
+# Once in PSQL, your command prompt should look something like this:
+   cfdm_cms_test=# 
+
+ - BEGIN;
+
+ -  update public.home_resourcepage
+    set body='[{"type": "paragraph", "value": "<p>A joint fundraising committee is 
+    ...etc etc...
+    }]'
+    where page_ptr_id=9868;
+
+-  If successful, you should get this confirmation: 
+   UPDATE 1
+
+- COMMIT;
+
+- If you get an error you can type ABORT; and then start again with BEGIN;
+
+# Exit PSQL
+
+Control-D 
+
+
+
+
 ```
