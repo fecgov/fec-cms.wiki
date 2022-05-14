@@ -43,7 +43,7 @@ page.body.raw_data
 (raw_data is read-only, so it can't be used to write data to the a field)
 
 
-# Clear the field so the page can be opened in Wagtail editor and recreated manually (or see below on how to replace the field's data with corrected JSON/HTML)
+# Clear the field so the page can be opened in Wagtail editor and recreated manually (Or see below on how to replace the field's data with corrected JSON/HTML)
 
 page.body = []
 
@@ -58,7 +58,7 @@ Control-D
 ----------------
 
 # Or replace the field's data with corrected JSON/HTML in PSQL CLI:
-(Note: "raw_data" exported above must have single quotes either escaped or converted to double-quotes. See format in example update stmt below.)
+(Note: "raw_data" exported above in the Python shell often must have single quotes either escaped or converted to double-quotes. So it's better to export the data in PSQL as shown below, so you don't have to do any extra formatting beyond correcting the offending HTML.
 
 # Access PSQL
 
@@ -66,6 +66,11 @@ Control-D
 
 # Once in PSQL, your command prompt should look something like this:
    cfdm_cms_test=# 
+
+# To get the body fields data:
+SELECT body from public.home_examplepage where page_ptr_id=9868;
+
+# To replace  with corrected data:
 
  - BEGIN;
 
