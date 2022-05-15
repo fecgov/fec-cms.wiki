@@ -68,14 +68,14 @@ Control-D
 # Once in PSQL, your command prompt should look something like this:
    cfdm_cms_test=# 
 
-# To get the body fields data:
-SELECT body from public.home_examplepage where page_ptr_id=9868;
+# Copy the body field's data to a file:
+\copy (SELECT body from public.home_examplepage where page_ptr_id=9868) To 'body_9868.csv';
 
 # To replace  with corrected data:
 
  - BEGIN;
 
- -  update public.home_resourcepage
+ -  update public.home_example
     set body='[{"type": "paragraph", "value": "<p>A joint fundraising committee is 
     ...etc etc...
     }]'
