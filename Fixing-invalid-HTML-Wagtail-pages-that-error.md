@@ -2,6 +2,8 @@ After upgrading from Wagtail 1.x to 2.x, we started to have issues with the new 
 
 Separate documentation about how to shell into a cloud.gov app can be found here: https://cloud.gov/docs/apps/using-ssh/
 
+Below are instructions on how to access and replace page data with either Option 1) The `python shell` or Option 2) `PSQL`
+
 ```
 # Target the space
 
@@ -22,9 +24,9 @@ for f in /home/vcap/profile.d/*.sh; do source "$f"; done
 
 cd app/fec
 
-# Use Django python API to access models
+Option 1) # Use Django python API to access models
 
-./manage.py shell
+ ./manage.py shell
 
 
 # From the custom home models and import the model you would like to edit. Look at models here https://github.com/fecgov/fec-cms/blob/develop/fec/home/models.py
@@ -57,7 +59,7 @@ Control-D
 
 ----------------
 
-# Or replace the field's data with corrected JSON/HTML in PSQL CLI:
+# Option 2) Or replace the field's data with corrected JSON/HTML in PSQL CLI:
 (Note: "raw_data" exported above in the Python shell often must have single quotes either escaped or converted to double-quotes. So it's better to export the data in PSQL as shown below, so you don't have to do any extra formatting beyond correcting the offending HTML.
 
 # Access PSQL
