@@ -2,7 +2,7 @@ After upgrading from Wagtail 1.x to 2.x, we started to have issues with the new 
 
 Separate documentation about how to shell into a cloud.gov app can be found here: https://cloud.gov/docs/apps/using-ssh/
 
-Below are instructions on how to access and replace page data with either Option 1) The `python shell` or Option 2) `PSQL`
+Below are instructions on how to access and replace page data with either the `python shell`(Option 1) or `PSQL`(Option 2)
 
 ```
 # Target the space
@@ -71,9 +71,9 @@ Control-D
    cfdm_cms_test=# 
 
 # Copy the body field's data to a file:
-\copy (SELECT body from public.home_examplepage where page_ptr_id=9868) To 'body_9868.csv' csv;
+\copy (SELECT body from public.home_examplepage where page_ptr_id=9868) To 'body_9868.csv';
 
-# To copy the entire page record:
+# To copy the entire page record (with CSV headers for insert statement):
 \copy (SELECT * from public.home_resourcepage  where page_ptr_id=11182) To '11182.csv' csv header;
 
 # To replace  with corrected data:
