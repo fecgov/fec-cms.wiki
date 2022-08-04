@@ -65,7 +65,7 @@ Control-D
 # Access PSQL
 
 ./manage.py dbshell 
-(this will only work locally. To access PSQL in one of the cloud environments, see: https://docs.google.com/document/d/12PrFIq8EEP7Ws35T24JAmVB6Vntl4Y6PZCuj089X9Dw/edit#heading=h.miokqzykqbmw)
+(./manage.py dbshell will only work locally. To access PSQL in one of the cloud environments, see: https://docs.google.com/document/d/12PrFIq8EEP7Ws35T24JAmVB6Vntl4Y6PZCuj089X9Dw/edit#heading=h.miokqzykqbmw)
 
 # Once in PSQL, your command prompt should look something like this:
    cfdm_cms_test=# 
