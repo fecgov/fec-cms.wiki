@@ -69,7 +69,10 @@ Control-D
    cfdm_cms_test=# 
 
 # Copy the body field's data to a file:
-\copy (SELECT body from public.home_examplepage where page_ptr_id=9868) To 'body_9868.csv';
+\copy (SELECT body from public.home_examplepage where page_ptr_id=9868) To 'body_9868.csv' csv;
+
+# To copy the entire page record:
+\copy (SELECT * from public.home_resourcepage  where page_ptr_id=11182) To '11182.csv' csv header;
 
 # To replace  with corrected data:
 
