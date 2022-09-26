@@ -93,10 +93,23 @@ brew services stop postgresql@[#]
 # Start the tunnel. Leave this window open.
 cf ssh -N -L 5432:$tunnel cms
 
+# Open up a brand new terminal window in order to set credentials and database name to connect
+
+cms_app_guid=$(cf app --guid cms)
+
+creds=$(cf curl /v2/apps/$cms_app_guid/env \
+  | jq -r '[.system_env_json.VCAP_SERVICES."aws-rds"[0].credentials 
+  | .username, .password] 
+  | join(":")')
+
+dbname=$(cf curl /v2/apps/$cms_app_guid/env \
+  | jq -r '.system_env_json.VCAP_SERVICES."aws-rds"[0].credentials 
+  | .name')
+
 # back in the original window, restore the database. 
 # It's common to see "Error while INITIALIZING" errors - don't be alarmed
 # We now use PostgresSQL 11 for restore. This needs to be downloaded
-pg_restore --dbname cfdm_cms_test --no-acl --no-owner fec_cms_gov_cloud_prod_[YYYYMMDD].dump
+pg_restore --dbname postgres://$creds@localhost:5432/$dbname --no-acl --no-owner <path of the dump file>.dump
 
 # In the window with the SSH Tunnel, close the SSH tunnel
 Ctrl+C
