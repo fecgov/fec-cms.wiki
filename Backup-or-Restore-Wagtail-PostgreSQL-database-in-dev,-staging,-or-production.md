@@ -119,6 +119,8 @@ Ctrl+C
 # until the database is rebound to the app anyway.
 cf restage cms
 
+# For dev, stage, and feature spaces, we need to set a password on the site by making the homepage private. Go to edit the homepage, click "status" which is the i icon, and choose "Private, accessible with the following password". You may set the password from there.
+
 # If you stopped postgres locally in order to establish the SSH tunnel, you can restart it locally
 brew services list
 brew services start postgresql@[#]
