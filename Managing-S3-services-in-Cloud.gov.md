@@ -100,7 +100,7 @@ cf unbind-service api fec-s3-snapshot<br><br>
 cf bind-service celery-beat fec-s3-snapshot<br>
 cf bind-service celery-worker fec-s3-snapshot<br>
 cf bind-service api fec-s3-snapshot<br>
-
+```
 - Unbind and bind all applications to the service: **fec-s3-api**<br>
 ```
 cf unbind-service celery-beat fec-s3-api
