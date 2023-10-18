@@ -75,7 +75,7 @@ export AWS_DEFAULT_REGION=
 
 `http://$BUCKET-NAME.s3-us-gov-west-1.amazonaws.com/index.html`
 
-# To delete an S3 service:
+# Delete an S3 service:
 
 #You must delete the contents of the bucket first. If you do not, the delete of the service will fail.
 
@@ -87,3 +87,74 @@ export AWS_DEFAULT_REGION=
 
 `cf delete-service [SERVICE_NAME]`
 
+# Rotate S3 service access keys
+* List all s3 services `cf services | grep s3`
+* Unbind and Bind all applications to the service: **fec-s3-snapshot**<br>
+Ex: `cf unbind-service YOUR-APPLICATION YOUR-SERVICE`<br>
+`cf bind-service YOUR-APPLICATION YOUR-SERVICE`<br>
+
+> `cf unbind-service celery-beat fec-s3-snapshot`<br>
+> `cf unbind-service celery-worker fec-s3-snapshot`<br>
+> `cf unbind-service api fec-s3-snapshot`<br><br>
+
+> `cf bind-service celery-beat fec-s3-snapshot`<br>
+> `cf bind-service celery-worker fec-s3-snapshot`<br>
+> `cf bind-service api fec-s3-snapshot`<br>
+<br>
+* Unbind and bind all applications to the service: **fec-s3-api**<br>
+```
+cf unbind-service celery-beat fec-s3-api
+cf unbind-service celery-worker fec-s3-api
+cf unbind-service api fec-s3-api
+
+cf bind-service celery-beat fec-s3-api
+cf bind-service celery-worker fec-s3-api
+cf bind-service api fec-s3-api
+```
+<br>
+* Restage the applications that bind to **fec-s3-snapshot** and **fec-s3-api**<br>
+rerun the latest **openFEC** project build in circleci on develop/release/master branches(without downtime)<br>
+OR<br>
+`cf restage api` (causes downtime)<br>
+<br>
+* Unbind and bind all applications to the service: **content-s3**<br>
+```
+cf unbind-service cms content-s3
+cf unbind-service s3-app content-s3
+
+cf bind-service cms content-s3
+cf bind-service s3-app content-s3
+```
+<br>
+* Restage the applications that bind to **content-s3**<br>
+rerun the latest **fec-cms**  project build in circleci on develop/release/master branches(without downtime)<br>
+OR<br>
+`cf restage cms` (causes downtime)<br>
+<br>
+* To list service keys for a service instance: `cf service-keys <service_name>` 
+```
+cf service-keys fec-s3-snapshot
+cf service-keys fec-s3-api
+cf service-keys content-s3
+```
+<br>
+* To show the service key details, use `cf service-key <service_name> <my_service_key>`
+```
+cf service-key fec-s3-snapshot fec-s3-snapshot-key
+cf service-key fec-s3-api fec-s3-api-key
+cf service-key content-s3 content-s3-key
+```
+<br>
+* Delete service keys:
+```
+cf delete-service-key fec-s3-snapshot fec-s3-snapshot-key
+cf delete-service-key fec-s3-api fec-s3-api-key
+cf delete-service-key content-s3 content-s3-key
+```
+<br>
+* Create service keys:
+```
+cf create-service-key fec-s3-snapshot fec-s3-snapshot-key
+cf create-service-key fec-s3-api fec-s3-api-key
+cf create-service-key content-s3 content-s3-key
+```
