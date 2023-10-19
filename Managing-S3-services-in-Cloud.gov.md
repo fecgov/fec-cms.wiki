@@ -93,13 +93,13 @@ export AWS_DEFAULT_REGION=
 Ex: `cf unbind-service YOUR-APPLICATION YOUR-SERVICE`<br>
 `cf bind-service YOUR-APPLICATION YOUR-SERVICE`<br>
 ```
-cf unbind-service celery-beat fec-s3-snapshot<br>
-cf unbind-service celery-worker fec-s3-snapshot<br>
-cf unbind-service api fec-s3-snapshot<br><br>
+cf unbind-service celery-beat fec-s3-snapshot
+cf unbind-service celery-worker fec-s3-snapshot
+cf unbind-service api fec-s3-snapshot
 
-cf bind-service celery-beat fec-s3-snapshot<br>
-cf bind-service celery-worker fec-s3-snapshot<br>
-cf bind-service api fec-s3-snapshot<br>
+cf bind-service celery-beat fec-s3-snapshot
+cf bind-service celery-worker fec-s3-snapshot
+cf bind-service api fec-s3-snapshot
 ```
 - Unbind and bind all applications to the service: **fec-s3-api**<br>
 ```
