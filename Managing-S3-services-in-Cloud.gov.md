@@ -87,6 +87,15 @@ export AWS_DEFAULT_REGION=
 
 #You must delete the contents of the bucket first. If you do not, the delete of the service will fail.
 
+## Delete the contents of the s3 bucket
+#If you know the BUCKET_NAME, ACCESS_KEY_ID, SECRET_ACCESS_KEY and REGION
+
+```
+aws configure
+aws s3 ls s3://[$BUCKET_NAME]/
+aws s3 rm s3://[$BUCKET_NAME]/[$FOLDER_NAME]/ --recursive
+```
+
 #Delete the service key
 
 `cf delete-service-key [SERVICE_NAME] [SERVICE_NAME_KEY]`
