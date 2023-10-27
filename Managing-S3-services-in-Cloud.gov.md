@@ -14,10 +14,18 @@
 
 #Create service key for the bucket
 
-```cf create-service-key [SERVICE_NAME] [SERVICE_NAME_KEY]```
+```cf create-service-key [SERVICE_NAME] [SERVICE_NAME_KEY_NAME]```
+
+## List service keys for a service instance
+
+```cf service-keys [SERVICE_NAME]```
+
+## Create service keys (if already delete before)
+
+```cf create-service-key [SERVICE_NAME] [SERVICE_NAME_KEY_NAME]```
 
 ## Retrieve bucket keys
-```cf service-key [SERVICE_NAME] [SERVICE_NAME_KEY]```
+```cf service-key [SERVICE_NAME] [SERVICE_NAME_KEY_NAME]```
 
 # Configure public S3 as a public website
 
