@@ -97,8 +97,8 @@ Unpublishing or making-private a Wagtail page removes it immediately from the si
 ## Best bets
 These are basically search suggestions that you can manually add (or add in bulk by uploading a spreadsheet) which map a URL to a specific set of keywords. For Gloabal search, Best Bets will be returned at the top of the search results in a section titled "Suggested results". For Policy and other guidance, the Best Bets are pushed to the top of the result list, but do not have a separate section. There is a Best Bets section of the search.gov dashboard for both Global and Policy and other guidance affiliates.
 
-    - [Best Bets for Global search](https://search.usa.gov/sites/6738/best_bets_texts)
-    - [Best Bets for Policy and other guidance search](https://search.usa.gov/sites/8042/best_bets_texts)
+    - Best Bets for Global search : https://search.usa.gov/sites/6738/best_bets_texts
+    - Best Bets for Policy and other guidance search: https://search.usa.gov/sites/8042/best_bets_texts
 
 ## Search.gov testing dashboard:
 You can test search results on the search.gov dashboard for each affiliate by going to `Preview` in the dashboard. Keep in mind that search terms are cached. One tip given to us by search.gov to test a term that has already been cached, is to slightly change your search term by its capitalization or punctuation (i.e. "Form 3p", "form-3p") . You can see cached queries by going to `Analytics > Queries` in the dashboard.
