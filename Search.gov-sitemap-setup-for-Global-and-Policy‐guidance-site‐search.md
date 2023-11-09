@@ -2,6 +2,8 @@
 - [Global site-search](https://search.usa.gov/sites/6738)
 - [Policy and other guidance site-search](https://search.usa.gov/sites/8042)
 
+To get access to search.gov dashboard, contact John Carroll or Pat Phongverijati.
+
 ## Robots.txt
 
 Search.gov indexes sitemaps for both `Global site-search` and `Policy and other guidance search` by referencing the production [robots.txt](https://www.fec.gov/robots.txt). We serve a different [robots.txt](https://dev.fec.gov/robots.txt) in other environments (dev, stage, feature) that disallows crawling so that subdomain URLs never get indexed.
