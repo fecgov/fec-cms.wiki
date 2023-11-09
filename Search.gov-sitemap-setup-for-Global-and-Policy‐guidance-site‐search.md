@@ -2,7 +2,7 @@
 - [Global site-search](https://search.usa.gov/sites/6738)
 - [Policy and other guidance site-search](https://search.usa.gov/sites/8042)
 
-To get access to search.gov dashboard, contact John Carroll or Pat Phongverijati.
+To get access to search.gov dashboard, slack or email John Carroll (jcarroll@fec.gov) or Pat Phongverijati.(pphongsvirajati@fec.gov)
 
 ## Robots.txt
 
