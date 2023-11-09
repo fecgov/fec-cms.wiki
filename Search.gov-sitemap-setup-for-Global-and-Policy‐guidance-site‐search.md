@@ -1,5 +1,3 @@
-Search.gov
-
 ## Search.gov affiliates:
 - [Global site-search](https://search.usa.gov/sites/6738)
 - [Policy and other guidance site-search](https://search.usa.gov/sites/8042)
