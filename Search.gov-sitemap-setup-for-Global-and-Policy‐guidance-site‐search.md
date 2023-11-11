@@ -70,7 +70,7 @@ These are included the fec-cms Github repo for version control but are not web-a
 
 The separation of Policy and other guidance search results from the Global search results is achieved by putting these documents and pages in their own directory path and then limiting the search to those directories using the [domains section of search.gov dashboard](https://search.usa.gov/sites/8042/domains).
 
-**Note:** Currently Global search sitemap entries are not available in Policy and other guidance search, but the Policy and other guidance sitemap entries are available in the global search. We will likely isolate both in the future so that they are mutually exclusive but we are still discussing this because it has the benefit of  making most FEC-form PDFs searchable in the global site-search.
+**Note:** Currently, Global search sitemap entries are not available to Policy and other guidance search, but the Policy and other guidance sitemap entries are available to the global search. We will likely isolate both in the future so that they are mutually exclusive but we are still discussing this because it has the benefit of making most FEC-form PDFs searchable in the global site-search.
 
 ## Process for adding/updating documents or pages to Policy and other guidance search:
 **Documents:**
