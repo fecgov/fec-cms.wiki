@@ -126,7 +126,9 @@ export SEARCHGOV_POLICY_GUIDANCE_KEY=<>
 
 
 ## Expanding Global site-search beyond just Wagtail pages
-We can create additional sitemaps using the Django sitemap built-in, to index more than just Wagtail pages. Two examples would be to index all of the documents in Reports about the FEC and  to index all of our form PDFs. [This WIP PR](https://github.com/fecgov/fec-cms/pull/5958) has an example of both. The sitemap view-code is in `urls.py` for demo purposes, but it would ultimately be created as its own file like `sitemap-views.py` and imported into `urls.py`.
+We can dynamically generate sitemaps to index more that just Wagtail pages, using the [Django sitemap framework](https://docs.djangoproject.com/en/4.2/ref/contrib/sitemaps/). Two examples would be to index all of the documents in Reports about the FEC and to index all of our form PDFs. [This WIP PR](https://github.com/fecgov/fec-cms/pull/5958) has an example of both. The sitemap view-code is in `urls.py` for demo purposes, but it would ultimately be created as its own file like `sitemap-views.py` and imported into `urls.py`.
+
+We always have the option to manually write additional sitemaps if necessary, although dynamically created and updated sitemaps are obviously more ideal.
 
 
 
