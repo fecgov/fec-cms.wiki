@@ -1,8 +1,10 @@
+The site-search of fec.gov uses the General Service Administration's search.gov search engine in addition to the FEC API for Candidates and Committees (See [fec/search/views.py](https://github.com/fecgov/fec-cms/blob/8aacc419e9a064864ddb4d6d5586956c8a27d5cd/fec/search/views.py)).
+
+To get access to [Search.gov](https://search.gov/) dashboard, slack or email John Carroll (jcarroll@fec.gov) or Pat Phongverijati.(pphongsvirajati@fec.gov)
+ 
 ## Search.gov affiliates:
 - [Global site-search](https://search.usa.gov/sites/6738)
 - [Policy and other guidance site-search](https://search.usa.gov/sites/8042)
-
-To get access to search.gov dashboard, slack or email John Carroll (jcarroll@fec.gov) or Pat Phongverijati.(pphongsvirajati@fec.gov)
 
 ## Robots.txt
 
@@ -105,8 +107,8 @@ These are basically search suggestions that you can manually add (or add in bulk
 ## Search.gov testing dashboard:
 You can test search results on the search.gov dashboard for each affiliate by going to `Preview` in the dashboard. Keep in mind that search terms are cached. One tip suggested by search.gov to test a term that has already been cached, is to slightly change your search term by its capitalization or punctuation (i.e. "Form 3p", "form-3p") . You can see cached queries by going to `Analytics > Queries` in the dashboard.
  
-## Test site-search and policy guidance search locally
-TO DO: Doublecheck these instructions: Grab the following environment variables from cf target -s ${cf_space} and export them in your terminal window or your shell configuration (.bash_profile or your shell’s equivalent).   Replace {cf_space} with dev/stage or prod 
+## Test Global site-search and Policy and other guidance search locally
+Grab the following environment variables from cf target -s ${cf_space} and export them in your terminal window or your shell configuration (.bash_profile or your shell’s equivalent). Replace {cf_space} with dev/stage or prod.
 
 
 ```
