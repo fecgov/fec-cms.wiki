@@ -63,7 +63,7 @@ Search results are  limited to only items in the two  Policy and other guidance 
  - https://www.fec.gov/resources/cms-content/documents/sitemap_pdf.xml
  - https://www.fec.gov/resources/cms-content/documents/sitemap_html.xml
 
-These are included the fec-cms Github repo for version control but are not web-accessible from the CMS:
+These sitemaps are included the fec-cms Github repo for version control but are not web-accessible from the CMS:
 
  - https://github.com/fecgov/fec-cms/blob/develop/fec/search/management/data/sitemap_pdf.xml
  - https://github.com/fecgov/fec-cms/blob/develop/fec/search/management/data/sitemap_html.xml
