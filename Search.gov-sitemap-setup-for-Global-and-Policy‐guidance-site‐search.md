@@ -82,9 +82,9 @@ The separation of Policy and other guidance search results from the Global searc
  - Create a Github PR to also update the sitemap in the repo with the latest version.
 
 **Webpages:**
-  - The webpages, most of which are in /updates in Wagtail, are kept in their original location and an alias is created under the /`updates/guidance-search/` parent in Wagtail.
+  - The webpages, most of which are in `/updates` in Wagtail, are kept in their original location and an alias is created under the `/updates/guidance-search/` parent in Wagtail.
   - To add a new page, simply create the page wherever is logical in Wagtail. Create an alias of it by using the `Copy` option in Wagtail and click the `Alias checkbox` and choose `/updates/guidance-search/` as its parent.([Wagtail WIKI on aliasing pages](https://docs.wagtail.org/en/v2.14.1/editor_manual/copying_aliasing_existing_pages.html#aliasing-pages))
-  - To edit an existing page, simply edit the page and save The changes will be reflected in the existing alias.
+  - To edit an existing page, simply edit the page and publish. The changes will be reflected in the existing alias.
  - Update the sitemap:
      - If it is a new page, add the path to the page to `sitemap_html.xml` and update the lastmod date. 
      - If it is existing, just update the lastmod date.
