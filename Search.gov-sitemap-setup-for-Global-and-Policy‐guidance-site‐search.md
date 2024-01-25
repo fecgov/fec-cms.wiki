@@ -58,13 +58,12 @@ Accessed via the search box on this page: https://www.fec.gov/legal-resources/po
 
 <hr>
 
-Search results are  limited to only items in the two  Policy and other guidance sitemaps:
+Search results are limited to only items in the two Policy and other guidance sitemaps. These are uploaded as documents in Wagtail:
 
  - https://www.fec.gov/resources/cms-content/documents/sitemap_pdf.xml
  - https://www.fec.gov/resources/cms-content/documents/sitemap_html.xml
 
-These sitemaps are included the fec-cms Github repo for version control but are not web-accessible from the CMS:
-
+These sitemaps are also included the fec-cms Github repo just for version control, they are not exposed to the web through the CMS.
  - https://github.com/fecgov/fec-cms/blob/develop/fec/search/management/data/sitemap_pdf.xml
  - https://github.com/fecgov/fec-cms/blob/develop/fec/search/management/data/sitemap_html.xml
 
