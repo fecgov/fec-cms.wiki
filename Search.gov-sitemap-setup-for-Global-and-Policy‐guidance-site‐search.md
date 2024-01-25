@@ -67,7 +67,7 @@ A copy of the latest-uploaded version of each sitemap is also included the fec-c
  - https://github.com/fecgov/fec-cms/blob/develop/fec/search/management/data/sitemap_pdf.xml
  - https://github.com/fecgov/fec-cms/blob/develop/fec/search/management/data/sitemap_html.xml
 
-The separation of Policy and other guidance search results from the Global search results is achieved by putting the documents and pages in a dedicated directory in the S3 bucket and then limiting the search to those directories using the [domains section of search.gov dashboard](https://search.usa.gov/sites/8042/domains).
+The separation of Policy and other guidance search results from the Global search results is achieved by putting the documents and pages in a dedicated directory(in S3 or Wagtail) and then limiting the search to those directories using the [domains section of search.gov dashboard](https://search.usa.gov/sites/8042/domains).
 
 **Note:** Currently, Global search sitemap entries are not available to Policy and other guidance search, but the Policy and other guidance sitemap entries are available to the global search. We will likely isolate both in the future so that they are mutually exclusive but we are still discussing this because it has the benefit of making most FEC-form PDFs searchable in the global site-search.
 
