@@ -30,6 +30,7 @@ Crawl-delay: 10
 Disallow: /search/?*
 Disallow: /data/legal/search/?*
 Disallow: /data/search/?*
+etc...
 
   
 
@@ -90,8 +91,8 @@ The separation of Policy and other guidance search results from the Global searc
  - Replace `sitemap_html.xml` in Wagtail documents area with the updated version.
  - Create a Github PR to also update the sitemap in the repo with the latest version.
 
-## Removing items from search index:
-Unpublishing or setting a Wagtail page to private removes its URL from the Global sitemap. For Policy and other guidance, manually remove an item's URL from either of the sitemaps (PDF or HTML). **However, once an item has been indexed, removing it from the sitemap does not automatically remove it from search results. This applys to both `Global` and `Policy and other Guidance`.** You can send an email to search.gov support at search@gsa.gov to request URLs be removed immediately. Otherwise, according the search.gov support team's explanation below, URLs no longer on the sitemaps would be removed from the index after 30 days. But we still need to get a confirmation on that as the explanation reads a bit confusing:
+## Removing items from sitemaps and search indexes:
+When a Wagtail page is unpublished or changed to draft or private, it is removed from the Global sitemap. For Policy and other guidance, an item must be manually removed from either of the sitemaps (PDF or HTML). **However, once an item has been indexed by search.gov, removing it from the sitemap does not automatically remove it from search results. This applies to both `Global` and `Policy and other Guidance`.** You can send an email to search.gov support at search@gsa.gov to request items be removed immediately. Otherwise, items no longer on the sitemaps will be removed from the index after 30 days. See search.gov's more detailed explanation below:
 > **The difference between updating indexing vs. indexing new content**
 > -   Ingesting new content is done every two hours off of sitemaps. this picks up URLs we didn’t know about before.
 > -   At the same time, we scan the sitemaps for any updated <lastmod> timestamps on URLs we already knew about and re-fetch those to get the updates.
