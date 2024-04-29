@@ -59,7 +59,7 @@ Accessed via the search box on this page: https://www.fec.gov/legal-resources/po
 
 <hr>
 
-Search results are limited to only items in the two Policy and other guidance sitemaps. These are uploaded as documents in Wagtail:
+Search results are limited to only items in the two Policy and other guidance sitemaps. These are uploaded as documents in Wagtail and we reference these urls in `robots.txt`:
 
  - https://www.fec.gov/resources/cms-content/documents/sitemap_pdf.xml
  - https://www.fec.gov/resources/cms-content/documents/sitemap_html.xml
