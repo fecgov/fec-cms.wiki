@@ -99,7 +99,7 @@ When a Wagtail page is unpublished or changed to draft or private, it is removed
 > -   For URLs that do not or cannot show up on a sitemap with updated <lastmod> timestamps, we have a job that will recheck each URL if it’s been 30 days since we last fetched it. So, today, for example, we’re checking any URLs that were last fetched on July 17, 2023. This is to pick up updates to the pages that didn’t get a new <lastmod> date and to find updated response codes, like 301s or 404s, and remove those URLs from the index. Usually, URLs that are 301ing and 404ing are not included on the sitemaps, so we have to detect them separately.
 
 ## Best bets
-These are basically search suggestions that you can manually add (or add in bulk by uploading a spreadsheet) which map a URL to a specific set of keywords. For Gloabal search, Best Bets will be returned at the top of the search results in a section titled "Suggested results". For Policy and other guidance, the Best Bets are pushed to the top of the result list, but do not have a separate section. 
+These are search suggestions that you can manually add (or add in bulk by uploading a spreadsheet) which map a URL to a specific set of search keywords. For Gloabal search, Best Bets will be returned at the top of the search results in a section titled "Suggested results". For Policy and other guidance, the Best Bets are always pushed to the top of the result list, but do not have a separate section heading. 
 
 - Best Bets for Global search : https://search.usa.gov/sites/6738/best_bets_texts
 - Best Bets for Policy and other guidance search: https://search.usa.gov/sites/8042/best_bets_texts
