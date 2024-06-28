@@ -81,9 +81,7 @@ Once your connected to the database with PSQL:
     ```
     # BEGIN;
     BEGIN
-    # update public.wagtailcore_page
-    # set content_type_id=49
-    # where id=1234;
+    # update public.wagtailcore_page set content_type_id=49 where id=1234;
     UPDATE 1
     # COMMIT;
     COMMIT
@@ -94,9 +92,7 @@ Once your connected to the database with PSQL:
     ```
     # BEGIN;
     BEGIN;
-    # update public.home_resourcepage
-    # set page_ptr_id=1234
-    # where page_ptr_id=5678;
+    # update public.home_resourcepage set page_ptr_id=1234 where page_ptr_id=5678;
     UPDATE 1
     # COMMIT;
     COMMIT
