@@ -68,6 +68,7 @@ SECOND TERMINAL TAB:
 Once your connected to the database with PSQL:
 - End all commands with a semi-colon
 - You can use ABORT; to get out of a sequence
+- Make sure to COMMIT; each change
 
 3) Delete the record from the `public.home_custompage` table for the original CustomPage ID:
     ```
