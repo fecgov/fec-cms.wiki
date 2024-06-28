@@ -18,11 +18,12 @@ This can be done for any page type, the example below uses the most common scena
 
 FIRST TERMINAL TAB:
 
-
     # Log into CloudFoudry:
       cf login --sso
+
     # Target the environment you're exporting from
       cf target [-o <org name>] -s <space name>
+
     # Set app GUID
       cms_app_guid=$(cf app --guid cms)
 
