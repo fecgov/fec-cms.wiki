@@ -10,9 +10,7 @@ This can be done for any page type, the example below uses the most common scena
     - Make a note of this page's ID. 
     - Don't make any edits to this copy page in Wagtail as we do not want any revision history for this page.
 
-   The page IDs used in this example:
-   - Original CustomPage ID (the ID we want to keep): 1234
-   - Copy of dummy ResourcePage ID: 5678
+
 
 2) Log into CloudFoudry(CF) and access PSQL on production **(TWO TERMINAL TABS)**
 
@@ -69,6 +67,9 @@ Once your connected to the database with PSQL:
 - End all commands with a semi-colon
 - You can use ABORT; to get out of a sequence
 - Make sure to COMMIT; each change
+- The page IDs used in this example:
+   - Original CustomPage ID (the ID we want to keep): 1234
+   - Copy of dummy ResourcePage ID: 5678
 
 3) Delete the record from the `public.home_custompage` table for the original CustomPage ID:
     ```
