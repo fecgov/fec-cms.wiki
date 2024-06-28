@@ -66,7 +66,6 @@ SECOND TERMINAL TAB:
 ```
 
 Once your connected to the database with PSQL:
-- '#' indicates the commands below (but don't include the '#')
 - End all commands with a semi-colon
 - You can use ABORT; to get out of a sequence
 
