@@ -66,38 +66,38 @@ SECOND TERMINAL TAB:
 ```
 
 Once your connected to the database with PSQL:
-    - '#' indicates the commands below
-    - End all commands with a semi-colon
-    - You can use ABORT; to get out of a sequence
+- '#' indicates the commands below (but don't include the '#')
+- End all commands with a semi-colon
+- You can use ABORT; to get out of a sequence
 
 3) Delete the record from the `public.home_custompage` table for the original CustomPage ID:
     ```
-    # BEGIN;
+    => BEGIN;
     BEGIN
-    # DELETE FROM public.home_custompage WHERE page_ptr_id='1234';
+    => DELETE FROM public.home_custompage WHERE page_ptr_id='1234';
     DELETE 1
-    # COMMIT;
+    => COMMIT;
     COMMIT
    ```
 
 4) Change that page's `content_type_id` in `wagtailcore_page` table to a ResourcePage (49). You can find other content_type_ids by querying: `select * from django_content_type;`
     ```
-    # BEGIN;
+    => BEGIN;
     BEGIN
-    # update public.wagtailcore_page set content_type_id=49 where id=1234;
+    => update public.wagtailcore_page set content_type_id=49 where id=1234;
     UPDATE 1
-    # COMMIT;
+    => COMMIT;
     COMMIT
 
    ``` 
 
 5) Change the `page_ptr_id` of the published copy of the dummy page to the original `page_ptr_id` in the `public.home_resourcepage` table :
     ```
-    # BEGIN;
+    => BEGIN;
     BEGIN;
-    # update public.home_resourcepage set page_ptr_id=1234 where page_ptr_id=5678;
+    => update public.home_resourcepage set page_ptr_id=1234 where page_ptr_id=5678;
     UPDATE 1
-    # COMMIT;
+    => COMMIT;
     COMMIT
 
    ```
@@ -106,11 +106,11 @@ Once your connected to the database with PSQL:
 7) The copy of the dummy page(5678) now remains orphaned in `wagtailcore_page` table. Before you can delete this page, you have to remove any foreign key constraints it has. Attempt the delete command below to see any errors related to foreign key constraints. Likely foreign key constraints are for `wagtailcore_pagesubscription` or `wagtailcore_revision`.
 
    ```
-    # BEGIN;
+    => BEGIN;
     BEGIN;
-    # DELETE FROM public.wagtailcore_page WHERE id=5678;
+    => DELETE FROM public.wagtailcore_page WHERE id=5678;
     DELETE 1
-    # COMMIT;
+    => COMMIT;
     COMMIT
 
    ERROR:  update or delete on table "wagtailcore_page" violates foreign key constraint "wagtailcore_pagesubs_page_id_a085e7a6_fk_wagtailco" on table "wagtailcore_pagesubscription"
@@ -119,22 +119,22 @@ Once your connected to the database with PSQL:
    ```
 8) Delete foreign key constraints. Tip: for `wagtailcore_pagesubscription` the page is referenced by  `page_id`, for wagtailcore_revision it is `object_id` 
    ```
-    # BEGIN;
+    => BEGIN;
     BEGIN;
-    # DELETE FROM public.wagtailcore_pagesubscription WHERE page_id=5678;
+    => DELETE FROM public.wagtailcore_pagesubscription WHERE page_id=5678;
     DELETE 1
-    # COMMIT;
+    => COMMIT;
     COMMIT
 
    ```
 9) Now you can go back and repeat the delete attempt in step 7, hopefully with no errors.
 
    ```
-    # BEGIN;
+    => BEGIN;
     BEGIN;
-    # DELETE FROM public.wagtailcore_page WHERE id=5678;
+    => DELETE FROM public.wagtailcore_page WHERE id=5678;
     DELETE 1
-    # COMMIT;
+    => COMMIT;
     COMMIT
 
    ```
