@@ -74,7 +74,7 @@ Once your connected to the database with PSQL:
     ```
     => BEGIN;
     BEGIN
-    => DELETE FROM public.home_custompage WHERE page_ptr_id='1234';
+    => DELETE FROM public.home_custompage WHERE page_ptr_id=1234;
     DELETE 1
     => COMMIT;
     COMMIT
