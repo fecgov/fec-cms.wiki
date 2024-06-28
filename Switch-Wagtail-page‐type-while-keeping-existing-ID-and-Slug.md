@@ -4,7 +4,11 @@ the original page ID and slug to preserve Wagtail's existing internal links and 
  
 This can be done for any page type, the example below uses the most common scenario of changing a CustomPage to a ResourcePage.
 
-1) A content team member creates a draft ResourcePage in Wagtail on production with the content for the new page. We will call this the "dummy page." **Important:** Create a published copy of the draft dummy page in Wagtail, make sure to check the `publish checkbox` when creating the copy. Make a note of this page's ID. This copy will ultimately be the final page. Don't make any edits to this page in Wagtail as we do not want any revision history for this page.
+1) A content team member creates a draft page in Wagtail on production using the ResourcePage template (or whatever the new page type is). We will call this the "dummy page." 
+    - **Important:** Create a published copy of the draft dummy page in Wagtail. This copy will be the new page.
+    - make sure to check the `publish checkbox` when creating the copy. 
+    - Make a note of this page's ID. This copy will ultimately be the final page. 
+    - Don't make any edits to this page in Wagtail as we do not want any revision history for this page.
 
    The page IDs used in this example:
    - Original CustomPage ID (the ID we want to keep): 1234
