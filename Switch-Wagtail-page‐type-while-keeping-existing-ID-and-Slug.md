@@ -14,10 +14,13 @@ This can be done for any page type, the example below uses the most common scena
    - Original CustomPage ID (the ID we want to keep): 1234
    - Copy of dummy ResourcePage ID: 5678
 
-2) Follow these steps below to access PSQL on production in CloudFoundry(CF)
-Connect to the prodcuction database in PSQL (two terminal tabs):
+2) Log into CloudFoudry(CF) and access PSQL on production **(TWO TERMINAL TABS)**
 
-    ```
+```
+
+FIRST TERMINAL TAB:
+
+
     # Log into CloudFoudry:
       cf login --sso
     # Target the environment you're exporting from
@@ -38,7 +41,14 @@ Connect to the prodcuction database in PSQL (two terminal tabs):
     # Start the tunnel. Leave this window open.
       cf ssh -N -L 5432:$tunnel cms
 
-    # Open up a brand new terminal window in order to set credentials and database name to connect
+   ```
+
+```
+
+SECOND TERMINAL TAB:
+
+
+    # In the second terminal, set credentials and database name to connect
       cms_app_guid=$(cf app --guid cms)
 
       creds=$(cf curl /v2/apps/$cms_app_guid/env \
@@ -53,7 +63,8 @@ Connect to the prodcuction database in PSQL (two terminal tabs):
     # Connect to the database with PSQL
       psql postgres://$creds@localhost:5432/$dbname
 
-    ```
+```
+
 Once your connected to the database with PSQL:
 
 3) Delete the record from the `public.home_custompage` table for the original CustomPage ID:
@@ -107,7 +118,7 @@ Once your connected to the database with PSQL:
     DETAIL:  Key (id)=(5678) is still referenced from table "wagtailcore_pagesubscription".
 
    ```
-8) Delete foreign key constraints. Tip: for `wagtailcore_pagesubscription` the page is referenced by  'page_id', for wagtailcore_revision it is 'object_id' 
+8) Delete foreign key constraints. Tip: for `wagtailcore_pagesubscription` the page is referenced by  `page_id`, for wagtailcore_revision it is `object_id` 
    ```
     # BEGIN;
     BEGIN;
