@@ -93,7 +93,7 @@ Once your connected to the database with PSQL:
 5) Change the `page_ptr_id` of the published copy of the dummy page to the original `page_ptr_id` in the `public.home_resourcepage` table :
     ```
     => BEGIN;
-    BEGIN;
+    BEGIN
     => update public.home_resourcepage set page_ptr_id=1234 where page_ptr_id=5678;
     UPDATE 1
     => COMMIT;
