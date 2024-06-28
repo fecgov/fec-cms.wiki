@@ -102,7 +102,7 @@ Once your connected to the database with PSQL:
     COMMIT
 
    ```
-6) Now you can view the page in a browser and test in Wagtail to make sure all the content is there and it can be edited, saved, and  published. Make sure you are testing the original ID, not the dummy or the dummy copy (https://www.fec.gov/admin/pages/1234/edit/). You may need to use an icognito window or a hard-refresh to avoid confusion of Wagtail caching. If all looks good, go on to step 7. 
+6) Now you can view the page in a browser and test in Wagtail to make sure all the content is there and it can be edited, saved, and  published. Make sure you are testing the original ID, not the dummy or the dummy copy, for example: (https://www.fec.gov/admin/pages/1234/edit/). You may need to use an icognito window or a hard-refresh to avoid confusion of Wagtail caching. If all looks good, go on to step 7. 
 
 7) The copy of the dummy page(5678) now remains orphaned in `wagtailcore_page` table. Before you can delete this page, you have to remove any foreign key constraints it has. Attempt the delete command below to see any errors related to foreign key constraints. Likely foreign key constraints are for `wagtailcore_pagesubscription` or `wagtailcore_revision`.
 
