@@ -8,7 +8,7 @@ This can be done for any page type, the example below uses the most common scena
     - **Important:** Create a published copy of the draft dummy page in Wagtail. This copy will ultimately be the final page.
     - Make sure to check the `publish checkbox` when creating the copy. 
     - Make a note of this page's ID. 
-    - Don't make any edits to this copy page in Wagtail as we do not want any revision history for this page.
+    - Don't make any edits to this copy page in Wagtail as this will not work if the page has a revision history.
 
 
 
