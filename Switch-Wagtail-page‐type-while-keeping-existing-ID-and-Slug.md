@@ -2,7 +2,7 @@
 Example scenario: The content team wants to convert a page originally created using a CustomPage template to a ResourcePage while maintaining
 the original page ID and slug to preserve Wagtail's existing internal links and references to the page.
  
-This can be done for any page type, the example below uses the most common scenario of converting a CustomPage to a ResourcePage.
+This can be done for any page type, the example below uses the most common request of converting a CustomPage to a ResourcePage.
 
 1) A content team member creates a draft page in Wagtail on production using the ResourcePage template (or whatever the new page type is). We will call this the "dummy page." 
     - **Important:** Create a published copy of the draft dummy page in Wagtail. This copy will ultimately be the final page.
