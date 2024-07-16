@@ -5,10 +5,11 @@ the original page ID and slug to preserve Wagtail's existing internal links and 
 This can be done for any page type, the example below uses the most common request of converting a CustomPage to a ResourcePage.
 
 1) A content team member creates a draft page in Wagtail on production using the ResourcePage template (or whatever the new page type is). We will call this the "dummy page." 
-    - **Important:** Create a published copy of the draft dummy page in Wagtail. This copy will ultimately be the final page.
-    - Make sure to check the `publish checkbox` when creating the copy. 
+    - **Important:** Publish the draft dummy page temporarily and create a published copy of it in Wagtail. This copy will ultimately be the final page.
+    - Make sure to check the `publish checkbox` when creating the copy above. 
     - Make a note of this page's ID. 
     - Don't make any edits to this copy page in Wagtail as this will not work if the page has a revision history.
+    - Unpublish the draft dummy page once you have created the published copy.
 
 
 
