@@ -144,3 +144,12 @@ Once your connected to the database with PSQL:
  
 10) Ask content team to verify that the new page looks correct and ask them to delete their dummy page in Wagtail.
 
+### Optional maintenance steps:
+- **Search.gov indexing:** When you temporarily publish a copy of a page for this process, it automatically becomes part of the `/sitemap-wagtail.xml`. Search.gov indexes our sitemap about every two hours. So If that page happens to still be published when search.gov kicks off indexing, it could be added to the index and would show up in search results. Content team often checks the searchability of pages after making changes, and may tell you that there is an unwanted search-result for one of the temporary pages. You can email search.gov to have it removed ([WIKI](https://github.com/fecgov/fec-cms/wiki/Search.gov-sitemap-setup-for-Global-and-Policy%E2%80%90guidance-site%E2%80%90search#removing-items-from-sitemaps-and-search-indexes)). 
+
+- **Wagtail admin search:** The page converted in the process in this WIKI may be listed twice in search results when searching in the Wagtail admin ( it does NOT show up twice in the explorer, just search results). While this is a harmless side effect of this process, sometimes this is bothersome to content editors. You can solve this by removing the duplicate entry that has the old content_type in the `wagtailsearch_indexentry` table. 
+
+        ```
+        DELETE FROM public.wagtailsearch_indexentry WHERE id=1234 AND content_type_id=30
+        ```
+
