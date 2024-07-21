@@ -7,7 +7,7 @@ This can be done for any page type, the example below uses the most common reque
 1) A content team member creates a draft page in Wagtail on production using the ResourcePage template (or whatever the new page type is). We will call this the "dummy page." 
     - **Important:** Publish the draft dummy page temporarily and create a published copy of it in Wagtail. This copy will ultimately be the final page.
     - Make sure to check the `publish checkbox` when creating the copy. 
-    - Make a note of this page's ID. 
+    - Make a note of this copy page's ID. 
     - Don't make any edits to this copy page in Wagtail as this will not work if the page has a revision history.
     - Unpublish the draft dummy page once you have created the published copy.
 
@@ -15,9 +15,9 @@ This can be done for any page type, the example below uses the most common reque
 
 2) Log into CloudFoudry(CF) and access PSQL on production **(TWO TERMINAL TABS)**
 
-```
+    ```
 
-FIRST TERMINAL TAB:
+    FIRST TERMINAL TAB:
 
     # Log into CloudFoudry:
       cf login --sso
@@ -41,11 +41,11 @@ FIRST TERMINAL TAB:
     # Start the tunnel. Leave this window open.
       cf ssh -N -L 5432:$tunnel cms
 
-   ```
+    ```
 
-```
+    ```
 
-SECOND TERMINAL TAB:
+    SECOND TERMINAL TAB:
 
 
     # In the second terminal, set credentials and database name to connect
@@ -63,7 +63,7 @@ SECOND TERMINAL TAB:
     # Connect to the database with PSQL
       psql postgres://$creds@localhost:5432/$dbname
 
-```
+    ```
 
 Once your connected to the database with PSQL:
 - End all commands with a semi-colon
@@ -106,7 +106,7 @@ Once your connected to the database with PSQL:
    ```
 6) The page has now been converted. View the page in a browser and test in Wagtail. Make sure all the content is there and it can be edited, saved, and published. Make sure you are testing the original ID, not the dummy or the dummy copy. Use an icognito window or a hard-refresh to avoid confusion of Wagtail caching. If all looks good, go on to step 7. 
 
-7) The copy of the dummy page(5678) now remains orphaned in `wagtailcore_page` table. Attempt to delete that record with the delete command below. If you get any errors due to foreign key constraints as shown in the example code below, you can remove them (step 8) and then repeat the delete command, hopefully without errors. Likely foreign key constraints errors are for `wagtailcore_pagesubscription` or `wagtailcore_revision`.
+7) A little cleanup: The copy of the dummy page(5678) now remains orphaned in `wagtailcore_page` table. Attempt to delete that record with the delete command below. If you get any errors due to foreign key constraints as shown in the example code below, you can remove them (step 8) and then repeat the delete command, hopefully without errors. Likely foreign key constraints errors are for `wagtailcore_pagesubscription` or `wagtailcore_revision`.
 
    ```
     => BEGIN;
