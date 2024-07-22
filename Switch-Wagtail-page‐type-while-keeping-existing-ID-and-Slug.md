@@ -83,7 +83,7 @@ Once your connected to the database with PSQL:
     COMMIT
    ```
 
-4) Change that page's `content_type_id` in `wagtailcore_page` table to a ResourcePage(49). Tip: You can find all content_type_ids by querying: `select * from django_content_type;`
+4) Change that page's `content_type_id` in `wagtailcore_page` table to a ResourcePage(49). Tip: You can see all content_type_ids by querying: `select * from django_content_type;`
     ```
     => BEGIN;
     BEGIN
