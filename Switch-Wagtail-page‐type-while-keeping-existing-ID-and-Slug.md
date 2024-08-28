@@ -104,7 +104,9 @@ Once your connected to the database with PSQL:
     COMMIT
 
    ```
-6) The page has now been converted. View the page in a browser and test in Wagtail. Make sure all the content is there and it can be edited, saved, and published. Make sure you are testing the original ID, not the dummy or the dummy copy. Use an icognito window or a hard-refresh to avoid confusion of Wagtail caching. If all looks good, go on to step 7. 
+6) **The page has now been converted.** View the page in a browser and **make sure you can edit and save it in Wagtail***. Make sure you are testing the original ID, not the dummy or the dummy copy. Use an icognito window or a hard-refresh to avoid confusion of Wagtail caching. If all looks good, go on to step 7. 
+
+    *If you get an error (500 Server Error) when trying to edit in Wagtail, you can try to fix this by going into the Django Python Shell ([WIKI](https://github.com/fecgov/fec-cms/wiki/Fixing-invalid-HTML-Wagtail-pages-that-error)) and run: `page.save_revision().publish()`
 
 7) A little cleanup: The copy of the dummy page(5678) now remains orphaned in `wagtailcore_page` table. Attempt to delete that record with the delete command below. If you get any errors due to foreign key constraints as shown in the example code below, you can remove them (step 8) and then repeat the delete command, hopefully without errors. Likely foreign key constraints errors are for `wagtailcore_pagesubscription` or `wagtailcore_revision`.
 
@@ -120,7 +122,7 @@ Once your connected to the database with PSQL:
     DETAIL:  Key (id)=(5678) is still referenced from table "wagtailcore_pagesubscription".
 
    ```
-8) Delete foreign key constraints and then repeat step 7 to delete the record without error. Tip: for `wagtailcore_pagesubscription` the page is referenced by  `page_id`, for wagtailcore_revision it is `object_id` 
+8) Delete foreign key constraints and then repeat step 7 to delete the record without error. Tip: for `wagtailcore_pagesubscription table` the page is referenced by  `page_id`, for `wagtailcore_revision table` it is referenced by  `object_id` 
    ```
     => BEGIN;
     BEGIN;
@@ -138,7 +140,7 @@ Once your connected to the database with PSQL:
 - **Wagtail admin search duplicates:** The page converted in the process in this WIKI may be listed twice in search results when searching in the Wagtail admin (It does NOT show up twice in the admin explorer listing, just admin search results). While this is a harmless side effect of this process, sometimes this is bothersome to content editors. You can solve this by removing the duplicate entry that has the `old content_type` in the `wagtailsearch_indexentry` table. **Important:** Make sure you are deleting the one with the `old content_type`. (`./manage.py update_index` might solve this problem too, but that has not been tested.)
 
     ```
-    DELETE FROM public.wagtailsearch_indexentry WHERE id=1234 AND content_type_id=30
+    DELETE FROM public.wagtailsearch_indexentry WHERE id=1234 AND content_type_id=30;
 
     ```
 
