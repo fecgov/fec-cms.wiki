@@ -72,7 +72,7 @@ Once your connected to the database with PSQL:
 - The IDs used in this example:
    - Original CustomPage ID (the ID we want to keep): 1234
    - Your copy of dummy ResourcePage ID: 5678
-   - content_type_ids: CustomPage:30, ResourcePage :49
+   - content_type_ids: CustomPage:30, ResourcePage:49 (See all with `select * from django_content_type;`)
 
 3) Delete the record from the `public.home_custompage` table for the original CustomPage ID:
     ```
