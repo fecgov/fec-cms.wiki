@@ -8,7 +8,7 @@ This can be done for any page type, the example below uses the most common reque
     - **Important:** Publish the draft dummy page temporarily and create a published copy of it in Wagtail. This copy will ultimately be the final page.
         - Make sure to check the `publish checkbox` when creating the copy. 
         - Make a note of your copied page's ID. 
-        - Don't make any edits to your copy page in Wagtail as this will not work if the page has a revision history.
+        - Don't make any edits to your copied page in Wagtail as this will not work if the page has a revision history.
    - Unpublish the draft dummy page once you have created your published copy.
 
 
