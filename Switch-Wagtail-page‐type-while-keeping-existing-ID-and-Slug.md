@@ -69,9 +69,10 @@ Once your connected to the database with PSQL:
 - End all commands with a semi-colon
 - You can use ABORT; to get out of a sequence
 - Make sure to COMMIT; each change
-- The page IDs used in this example:
+- The IDs used in this example:
    - Original CustomPage ID (the ID we want to keep): 1234
    - Your copy of dummy ResourcePage ID: 5678
+   - content_type_ids: CustomPage:30, ResourcePage :49
 
 3) Delete the record from the `public.home_custompage` table for the original CustomPage ID:
     ```
