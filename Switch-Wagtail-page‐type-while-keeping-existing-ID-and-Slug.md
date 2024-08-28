@@ -94,7 +94,7 @@ Once your connected to the database with PSQL:
 
    ``` 
 
-5) Change the `page_ptr_id` of the **published copy of the dummy page** to the original `page_ptr_id` in the `public.home_resourcepage` table :
+5) Change the `page_ptr_id` of the **your published copy** to the original `page_ptr_id` in the `public.home_resourcepage` table :
     ```
     => BEGIN;
     BEGIN
