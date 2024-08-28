@@ -6,10 +6,10 @@ This can be done for any page type, the example below uses the most common reque
 
 1) A content team member creates a draft page in Wagtail on production using the ResourcePage template (or whatever the new page type is). We will call this the "dummy page." 
     - **Important:** Publish the draft dummy page temporarily and create a published copy of it in Wagtail. This copy will ultimately be the final page.
-    - Make sure to check the `publish checkbox` when creating the copy. 
-    - Make a note of this copy page's ID. 
-    - Don't make any edits to this copy page in Wagtail as this will not work if the page has a revision history.
-    - Unpublish the draft dummy page once you have created the published copy.
+        - Make sure to check the `publish checkbox` when creating the copy. 
+        - Make a note of this copy page's ID. 
+        - Don't make any edits to this copy page in Wagtail as this will not work if the page has a revision history.
+   - Unpublish the draft dummy page once you have created your published copy.
 
 
 
