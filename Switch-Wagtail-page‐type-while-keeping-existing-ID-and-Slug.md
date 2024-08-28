@@ -122,7 +122,7 @@ Once your connected to the database with PSQL:
     DETAIL:  Key (id)=(5678) is still referenced from table "wagtailcore_pagesubscription".
 
    ```
-8) Delete foreign key constraints and then repeat step 7 to delete the record without error. Tip: for `wagtailcore_pagesubscription table` the page is referenced by  `page_id`, for `wagtailcore_revision table` it is referenced by  `object_id` 
+8) Delete foreign key constraints and then repeat step 7 to delete the record without error. Tip: for `wagtailcore_pagesubscription table` the page is referenced by  `page_id`, for `wagtailcore_revision table` it is referenced by  `object_id`(in quotes)
    ```
     => BEGIN;
     BEGIN;
