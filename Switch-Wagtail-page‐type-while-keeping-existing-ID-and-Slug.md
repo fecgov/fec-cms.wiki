@@ -71,7 +71,7 @@ Once your connected to the database with PSQL:
 - Make sure to COMMIT; each change
 - The page IDs used in this example:
    - Original CustomPage ID (the ID we want to keep): 1234
-   - Copy of dummy ResourcePage ID: 5678
+   - Your copy of dummy ResourcePage ID: 5678
 
 3) Delete the record from the `public.home_custompage` table for the original CustomPage ID:
     ```
