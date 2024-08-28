@@ -108,7 +108,7 @@ Once your connected to the database with PSQL:
 
     *If you get an error (500 Server Error) when trying to edit in Wagtail, you can try to fix this by going into the Django Python Shell ([WIKI](https://github.com/fecgov/fec-cms/wiki/Fixing-invalid-HTML-Wagtail-pages-that-error)) and run: `page.save_revision().publish()`
 
-7) A little cleanup: The copy of the dummy page(5678) now remains orphaned in `wagtailcore_page` table. Attempt to delete that record with the delete command below. If you get any errors due to foreign key constraints as shown in the example code below, you can remove them (step 8) and then repeat the delete command, hopefully without errors. Likely foreign key constraints errors are for `wagtailcore_pagesubscription` or `wagtailcore_revision`.
+7) A little cleanup: Your copy of the dummy page(5678) now remains orphaned in `wagtailcore_page` table. Attempt to delete that record with the delete command below. If you get any errors due to foreign key constraints as shown in the example code below, you can remove them (step 8) and then repeat the delete command, hopefully without errors. Likely foreign key constraints errors are for `wagtailcore_pagesubscription` or `wagtailcore_revision`.
 
    ```
     => BEGIN;
