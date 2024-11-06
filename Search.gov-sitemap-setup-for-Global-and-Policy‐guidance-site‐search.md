@@ -105,7 +105,7 @@ These are search suggestions that you can manually add (or add in bulk by upload
 - Best Bets for Policy and other guidance search: https://search.usa.gov/sites/8042/best_bets_texts
 
 ## Search.gov testing dashboard:
-You can test search results on the search.gov dashboard for each affiliate by going to `Preview` in the dashboard. Keep in mind that search terms are cached. One tip suggested by search.gov to test a term that has already been cached, is to slightly change your search term by its capitalization or punctuation (i.e. "Form 3p", "form-3p") . You can see cached queries by going to `Analytics > Queries` in the dashboard.
+You can test search results on the search.gov dashboard for each affiliate by going to the [Preview dashboard](https://search.usa.gov/search?affiliate=betafec_api). Keep in mind that search terms are cached. One tip suggested by search.gov to test a term that has already been cached, is to slightly change your search term by its capitalization or punctuation (i.e. "Form 3p", "form-3p") . You can see cached queries by going to `Analytics > Queries` in the dashboard.
  
 ## Local testing of Global site-search and Policy and other guidance search
 To allow your local site's search boxes to return search results, grab the following environment variables from `cf target -s prod` and export them in your terminal window or your shell configuration (.bash_profile or your shell’s equivalent).
