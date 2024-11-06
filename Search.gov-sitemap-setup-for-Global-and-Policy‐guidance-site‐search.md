@@ -107,7 +107,7 @@ These are search suggestions that you can manually add (or add in bulk by upload
 ## Search.gov testing dashboard:
 You can test search results on the search.gov dashboard for each affiliate by going to `Preview` in the dashboard. Keep in mind that search terms are cached. One tip suggested by search.gov to test a term that has already been cached, is to slightly change your search term by its capitalization or punctuation (i.e. "Form 3p", "form-3p") . You can see cached queries by going to `Analytics > Queries` in the dashboard.
  
-## Test Global site-search and Policy and other guidance search locally
+## Local testing of Global site-search and Policy and other guidance search
 To allow your local site's search boxes to return search results, grab the following environment variables from `cf target -s prod` and export them in your terminal window or your shell configuration (.bash_profile or your shell’s equivalent).
 
 
@@ -120,7 +120,7 @@ export SEARCHGOV_POLICY_GUIDANCE_KEY=<>
 ```
 
 
-- You can query to the search.gov API directly at https://api.gsa.gov/technology/searchgov/v2/results/i14y. Three parameters are required: (1) affiliate, (2) access_key, and (3) query: 
+- You can query to the search.gov API directly at https://api.gsa.gov/technology/searchgov/v2/results/i14y. Three parameters are required: (1) affiliate, (2) access_key, and (3) query ([docs](https://open.gsa.gov/api/searchgov-results/)): 
 
     ```
     Example query:
