@@ -72,7 +72,7 @@ The separation of Policy and other guidance search results from the Global searc
 
 **Note:** Currently, Global search sitemap entries are not available to Policy and other guidance search, but the Policy and other guidance sitemap entries are available to the global search. We will likely isolate both in the future so that they are mutually exclusive but we are still discussing this because it has the benefit of making most FEC-form PDFs searchable in the global site-search.
 
-## Process for adding/updating documents or pages to Policy and other guidance search:
+## Adding/updating documents or webpages for Policy and other guidance search:
 **Documents:**
  - Ask a developer to upload the document to the production S3 bucket at `resources/cms-content/documents/policy-guidance`
  - Update the sitemap:
