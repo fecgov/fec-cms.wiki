@@ -24,7 +24,7 @@ brew services stop postgresql@[#]
 # Start the tunnel. Leave this window open.
 cf ssh -N -L 5432:$tunnel cms
 
-# Open up a brand new terminal window in order to set credentials and database name to connect
+# Open up a new terminal window in order to set credentials and database name to connect
 
 cms_app_guid=$(cf app --guid cms)
 
@@ -68,14 +68,14 @@ cf us cms <service name>
 cf ds <service name>
 
 # Recreate the database service
-# To see all available service plans, run cf marketplace
+# To see all available service plans, run `cf marketplace`
 # Note:  Only production should have something other than shared-psql
 cf cs aws-rds <service plan> <service name>
 
 # rebind the service to the app
 cf bs cms <service name>
 
-# In a separate shell window, connect to the service to setup a direct SSH tunnel and leave it running
+# In this terminal window, follow the steps below to connect to the service to setup a direct SSH tunnel and leave it running
 # query for the credentials again to set up the tunnel
 # Set app GUID
 cms_app_guid=$(cf app --guid cms)
@@ -93,7 +93,7 @@ brew services stop postgresql@[#]
 # Start the tunnel. Leave this window open.
 cf ssh -N -L 5432:$tunnel cms
 
-# Open up a brand new terminal window in order to set credentials and database name to connect
+# Open up a new terminal window in order to set credentials and database name to connect
 
 cms_app_guid=$(cf app --guid cms)
 
@@ -106,9 +106,10 @@ dbname=$(cf curl /v2/apps/$cms_app_guid/env \
   | jq -r '.system_env_json.VCAP_SERVICES."aws-rds"[0].credentials 
   | .name')
 
-# back in the original window, restore the database. 
+# We use PostgresSQL@15 for restore
+# Restore the database
 # It's common to see "Error while INITIALIZING" errors - don't be alarmed
-# We now use PostgresSQL 11 for restore. This needs to be downloaded
+
 pg_restore --dbname postgres://$creds@localhost:5432/$dbname --no-acl --no-owner <path of the dump file>.dump
 
 # In the window with the SSH Tunnel, close the SSH tunnel
