@@ -145,5 +145,5 @@ Once your connected to the database with PSQL:
 
     ```
 
-Its always a good idea to run  `./manage.py update_index` as a final step
+10) Its always a good idea to run  `./manage.py update_index` as a final step
 
