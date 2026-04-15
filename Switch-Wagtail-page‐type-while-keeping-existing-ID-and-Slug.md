@@ -138,10 +138,12 @@ Once your connected to the database with PSQL:
 ### Optional maintenance steps:
 - **Search.gov indexing of temporarily published pages:** When you temporarily publish a copy of a page for this process, it automatically becomes part of the `/sitemap-wagtail.xml`. Search.gov indexes our sitemap about every two hours. So If that page happens to still be published (listed on sitemap) when search.gov kicks off indexing, it will be added to the index and will show up in site-search results. While un-publishing the page removes it from sitemap, it does not remove it from the index. It takes about a month for un-published pages to drop off the index. Content editors often test the searchability of pages after making changes, and may report that there is an unwanted search-result for one of the temporary pages. If you do not want to wait a month for it to drop off, you can email search.gov to have it removed immediately ([WIKI](https://github.com/fecgov/fec-cms/wiki/Search.gov-sitemap-setup-for-Global-and-Policy%E2%80%90guidance-site%E2%80%90search#removing-items-from-sitemaps-and-search-indexes)). 
 
-- **Wagtail admin search duplicates:** The page converted in the process in this WIKI may be listed twice in search results when searching in the Wagtail admin (It does NOT show up twice in the admin explorer listing, just admin search results). While this is a harmless side effect of this process, sometimes this is bothersome to content editors. You can solve this by removing the duplicate entry that has the `old content_type` in the `wagtailsearch_indexentry` table. **Important:** Make sure you are deleting the one with the `old content_type`. (An alternate option that might solve this problem is: `./manage.py update_index`, but that has not been tested. If you test it and it works, please update this Wiki.)
+- **Wagtail admin search duplicates:** The page converted in the process in this WIKI may be listed twice in search results when searching in the Wagtail admin (It does NOT show up twice in the admin explorer listing, just admin search results). While this is a harmless side effect of this process, sometimes this is bothersome to content editors. You can solve this by removing the duplicate entry that has the `old content_type` in the `wagtailsearch_indexentry` table. **Important:** Make sure you are deleting the one with the `old content_type`. 
 
     ```
     DELETE FROM public.wagtailsearch_indexentry WHERE object_id='1234' AND content_type_id=30;
 
     ```
+
+Its always a good idea to run  `./manage.py update_index` as a final step
 
