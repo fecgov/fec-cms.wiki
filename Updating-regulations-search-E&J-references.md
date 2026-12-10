@@ -10,6 +10,7 @@ In the CMS, update and publish the affected [E&J citation-index page](https://ww
 1. Enter the relevant regulation citation, subsection, subject, and four-digit year. Make sure to keep the existing table structure: citation, subsection, subject, year.
 1. Link the **year** to the E&J document. The importer reads the link in that cell and without one, it links readers to the citation index page.
 1. If a citation changed, update the corresponding [conversion table's](https://www.fec.gov/legal-resources/regulations-and-rulemakings/explanations-and-justifications/appendix-e-j-s/) current citation, subsection, and previously cited-at fields. Preserve any explicit “no E&J available” note for an earlier citation if applicable.
+1. Notify the website engineering team so that they can re-run the E&J importer to update the regulations search.
 
 The importer reads published pages on **www.fec.gov**, so draft or staging edits will not appear in the import. If a source citation index or conversion table page is added or its URL changes, update `CITATION_INDEX_URLS` or `CONVERSION_TABLE_URLS` in `fec/home/management/commands/import_regulation_history.py`.
 
