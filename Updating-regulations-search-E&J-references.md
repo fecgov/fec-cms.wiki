@@ -45,3 +45,18 @@ Commit the reviewed JSON and any importer URL list changes (if any), submit a pu
 ## PDF-only changes
 
 Replacing a PDF at the **same URL**, with no displayed metadata changes, does not require an index import. Changing its URL, citation, subject, or year requires updating the citation index and/or conversion table pages, rebuilding the index, and deploying the reviewed file.
+
+# eCFR fallback plan
+If the eCFR is unavailable, we'll keep regulation browsing and text available by using the published Title 11 XML snapshot in the CMS documents: https://www.fec.gov/resources/cms-content/documents/title-11-2026-12-15.xml
+
+## Refresh the published snapshot
+
+1. On a machine that can reach eCFR, open
+   https://www.ecfr.gov/api/versioner/v1/titles.json and locate Title 11
+   (`number: 11`). Use its `up_to_date_as_of` value as the requested date.
+2. Download the complete title for that date, without section or part filters.
+   For example: https://www.ecfr.gov/api/versioner/v1/full/2026-12-15/title-11.xml
+3. Save the original response as `title-11-YYYY-MM-DD.xml`, using the API date,
+   and upload it to the CMS S3 documents location. Keep older dated uploads. The filename date supplies the date shown in the outage notice.
+4. Set `ECFR_SNAPSHOT_URL` to the new file's exact published URL and restart
+   the CMS. The URL should be like this: "https://www.fec.gov/resources/cms-content/documents/title-11-YYYY-MM-DD.xml". The application reads only the configured public URL.
